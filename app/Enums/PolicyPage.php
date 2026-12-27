@@ -12,7 +12,6 @@ enum PolicyPage: string
     case HealthAndSafety = 'health-and-safety';
     case VolunteerPolicy = 'volunteer-policy';
     case PrivacyPolicy = 'privacy-policy';
-    case TermsOfService = 'terms-of-service';
 
     public function title(): string
     {
@@ -21,7 +20,6 @@ enum PolicyPage: string
             self::HealthAndSafety => 'Health and safety policy',
             self::VolunteerPolicy => 'Volunteer policy',
             self::PrivacyPolicy => 'Privacy policy',
-            self::TermsOfService => 'Terms of service',
         };
     }
 

@@ -4,8 +4,8 @@ How to set up hosting, carry the old site's data over and switch the domain. Wri
 
 ## Before you start
 
-- [ ] Terms of service written in `resources/markdown/terms-of-service.md`
-- [ ] Privacy policy checked. The site now holds accounts, sends event emails and uses Cloudflare Turnstile
+- [ ] Privacy policy in `resources/markdown/privacy-policy.md` approved by the group, and its date set
+- [ ] Data processing agreements accepted with Laravel Cloud, Postmark and Cloudflare, which UK GDPR requires
 - [ ] Postmark account approved, and the sending domain verified
 - [ ] Turnstile widget created in Cloudflare for the live domain, giving a site key and a secret key
 - [ ] The old site's `APP_KEY`, so that people with two-factor login keep it

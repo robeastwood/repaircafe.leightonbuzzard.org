@@ -186,5 +186,18 @@
         & hr {
             @apply mt-10;
         }
+
+        & table {
+            @apply w-full text-left;
+        }
+
+        & th,
+        & td {
+            @apply border-b py-3 pr-4 align-top;
+        }
+
+        & th {
+            @apply font-semibold;
+        }
     }
 }

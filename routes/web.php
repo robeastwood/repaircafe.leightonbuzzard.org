@@ -64,6 +64,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 // Addresses from the previous version of the site.
 Route::redirect('user/profile', '/settings/profile');
+Route::redirect('terms-of-service', '/policies');
 Route::redirect('events/{event}/checkin', '/events/{event}/check-in')->whereNumber('event');
 
 require __DIR__.'/settings.php';
