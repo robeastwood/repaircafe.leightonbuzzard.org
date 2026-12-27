@@ -14,7 +14,7 @@ How to set up hosting, carry the old site's data over and switch the domain. Wri
 
 ## 1. Create the environments
 
-Create an application from the GitHub repository, with two environments: `staging` and `production`. Until launch, both deploy the `rebuild` branch. For each:
+Create an application from the GitHub repository, with two environments: `staging` and `production`. Until launch, both deploy the `develop` branch. For each:
 
 | Setting | Value |
 |---|---|
@@ -107,7 +107,7 @@ The skipped accounts are listed in `storage/app/private/legacy-import/skipped-ac
 6. Send yourself a message through the contact form, and check that it arrives.
 7. Switch the DNS record to the one Cloud gives you. Leave the `_acme-challenge` record in place for good, as it renews the certificate.
 8. Check that https://repaircafe.leightonbuzzard.org shows the new site, and log in there.
-9. Merge `rebuild` into `main`, and point `production` at `main`.
+9. Merge `develop` into `main`, and point `production` at `main`.
 
 Everyone has to log in again once. Their passwords stay the same.
 
