@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Notifications\AccountInvitation;
 use App\Notifications\EmailAddressChanged;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -118,6 +119,15 @@ describe('changing your own email address', function () {
         expect($this->user->fresh())->email->toBe('new@example.com')->email_verified_at->toBeNull();
         Notification::assertSentOnDemand(EmailAddressChanged::class, fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'old@example.com');
     });
+
+    it('emails the new address a link to confirm it', function (bool $wasConfirmed) {
+        $this->user->forceFill(['email_verified_at' => $wasConfirmed ? now() : null])->save();
+
+        ($this->change)('new@example.com')->assertSessionHasNoErrors();
+
+        Notification::assertSentToTimes($this->user, VerifyEmail::class, 1);
+        Notification::assertSentTo($this->user, VerifyEmail::class, fn ($notification, $channels, $notifiable) => $notifiable->routeNotificationFor('mail') === 'new@example.com');
+    })->with(['old address confirmed' => true, 'old address never confirmed' => false]);
 
     it('needs no password to change only the name', function () {
         $this->patch(route('profile.update'), ['name' => 'Patricia', 'email' => 'old@example.com'])->assertSessionHasNoErrors();

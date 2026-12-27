@@ -48,6 +48,10 @@ class ProfileController extends Controller
             Notification::route('mail', $confirmedAddress)->notify(new EmailAddressChanged);
         }
 
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+        }
+
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Profile updated.')]);
 
         return to_route('profile.edit');
