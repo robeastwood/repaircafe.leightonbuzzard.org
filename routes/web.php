@@ -58,3 +58,4 @@ Route::redirect('user/profile', '/settings/profile');
 Route::redirect('events/{event}/checkin', '/events/{event}/check-in')->whereNumber('event');
 
 require __DIR__.'/settings.php';
+require __DIR__.'/admin.php';

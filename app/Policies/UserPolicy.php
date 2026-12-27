@@ -32,8 +32,11 @@ class UserPolicy
             && $user->holdsAll($subject->getAllPermissions()->pluck('name'));
     }
 
+    /**
+     * People delete their own account from their settings, with a password.
+     */
     public function delete(User $user, User $subject): bool
     {
-        return $this->update($user, $subject) && ! $subject->isLastAdmin();
+        return $this->update($user, $subject) && ! $subject->is($user) && ! $subject->isLastAdmin();
     }
 }

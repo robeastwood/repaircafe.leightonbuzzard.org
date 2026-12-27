@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\EventResource;
 use App\Http\Resources\ItemResource;
 use App\Models\Event;
+use App\Models\RoleApplication;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,6 +28,7 @@ class DashboardController extends Controller
         return Inertia::render('Dashboard', [
             'events' => EventResource::collection($events),
             'items' => ItemResource::collection($items),
+            'applicationsToReview' => $user->can('viewAny', RoleApplication::class) ? RoleApplication::query()->pending()->count() : 0,
             'pendingApplications' => $user->roleApplications()->pending()->with('role')->get()->pluck('role.name'),
         ]);
     }

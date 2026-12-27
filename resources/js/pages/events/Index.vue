@@ -4,6 +4,7 @@ import { Plus } from '@lucide/vue';
 import EmptyState from '@/components/EmptyState.vue';
 import EventCard from '@/components/EventCard.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import PageLinks from '@/components/PageLinks.vue';
 import { Button } from '@/components/ui/button';
 import { create, index } from '@/routes/events';
 import type { EventSummary } from '@/types';
@@ -43,18 +44,7 @@ defineProps<{
                     : 'No events are planned yet. Check back soon.'
             }}</EmptyState>
         </div>
-        <nav
-            v-if="previousPage || nextPage"
-            aria-label="More events"
-            class="flex justify-between gap-3"
-        >
-            <Button v-if="previousPage" variant="outline" as-child>
-                <Link :href="previousPage">Previous page</Link>
-            </Button>
-            <Button v-if="nextPage" variant="outline" class="ml-auto" as-child>
-                <Link :href="nextPage">Next page</Link>
-            </Button>
-        </nav>
+        <PageLinks :previous="previousPage" :next="nextPage" />
         <Link
             :href="past ? index() : index({ query: { past: 1 } })"
             class="justify-self-start underline underline-offset-4"

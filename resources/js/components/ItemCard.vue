@@ -27,7 +27,8 @@ const nextEvent = computed(
                     item.description
                 }}</span>
                 <span class="text-sm text-muted-foreground">
-                    Item {{ item.id }}, {{ item.category.name }}
+                    Item {{ item.id }}, {{ item.category.name
+                    }}{{ item.owner ? `, ${item.owner}` : '' }}
                 </span>
             </span>
             <StatusBadge :status="item.status" />

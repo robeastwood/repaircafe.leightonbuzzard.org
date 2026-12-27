@@ -5,10 +5,14 @@ import EmptyState from '@/components/EmptyState.vue';
 import ItemCard from '@/components/ItemCard.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/composables/useAuth';
+import { index as allItems } from '@/routes/admin/items';
 import { create } from '@/routes/items';
 import type { Item } from '@/types';
 
 defineProps<{ items: Item[] }>();
+
+const { can } = useAuth();
 </script>
 
 <template>
@@ -29,5 +33,11 @@ defineProps<{ items: Item[] }>();
                 needs mending, then book it into an event.
             </EmptyState>
         </div>
+        <Link
+            v-if="can('items.view-any')"
+            :href="allItems()"
+            class="justify-self-start underline underline-offset-4"
+            >See everyone’s items</Link
+        >
     </div>
 </template>

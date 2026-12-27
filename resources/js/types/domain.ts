@@ -95,3 +95,43 @@ export type ItemCardDetails = {
     status: string;
     owner: string | null;
 };
+
+export type Pages = {
+    previous: string | null;
+    next: string | null;
+    total: number;
+};
+
+export type PermissionOption = {
+    value: string;
+    label: string;
+    can_grant: boolean;
+};
+
+export type EditableRole = {
+    id: number;
+    name: string;
+    description: string | null;
+    is_open_to_applications: boolean;
+    permissions: string[];
+    users_count: number;
+};
+
+export type ItemFigures = {
+    booked: number;
+    checked_in: number;
+    no_shows: number;
+    fixed: number;
+    awaiting_parts: number;
+    unfixable: number;
+    unfinished: number;
+    not_recorded: number;
+    /** A percentage, or null when no outcomes are recorded. */
+    repair_rate: number | null;
+};
+
+export type PeopleFigures = {
+    visitors: number;
+    fixers: number;
+    helpers: number;
+};

@@ -7,6 +7,8 @@ import ItemCard from '@/components/ItemCard.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/composables/useAuth';
+import { plural } from '@/lib/dates';
+import { index as reviewApplications } from '@/routes/admin/applications';
 import { index as eventsIndex } from '@/routes/events';
 import { create as addItem, index as itemsIndex } from '@/routes/items';
 import { edit as volunteering } from '@/routes/volunteering';
@@ -16,6 +18,7 @@ defineProps<{
     events: EventSummary[];
     items: Item[];
     pendingApplications: string[];
+    applicationsToReview: number;
 }>();
 
 const { user } = useAuth();
@@ -32,6 +35,15 @@ const { user } = useAuth();
                 >
             </Button>
         </PageHeader>
+
+        <p v-if="applicationsToReview" class="rounded-xl bg-muted p-4">
+            {{ plural(applicationsToReview, 'offer') }} to help waiting.
+            <Link
+                :href="reviewApplications()"
+                class="underline underline-offset-4"
+                >Review offers</Link
+            >
+        </p>
 
         <p v-if="pendingApplications.length" class="rounded-xl bg-muted p-4">
             Thanks for offering to help as a
