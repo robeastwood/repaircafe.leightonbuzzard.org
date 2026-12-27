@@ -45,6 +45,11 @@ class Note extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function changedStatus(): bool
+    {
+        return $this->status_new !== $this->status_orig;
+    }
+
     /**
      * @return array<string, string>
      */
