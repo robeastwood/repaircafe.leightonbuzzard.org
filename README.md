@@ -33,7 +33,13 @@ Laravel Boost is installed. Run `php artisan boost:install` once to generate the
 
 ## Emails, the queue and the scheduler
 
-Emails are queued, so they only go out while a queue worker runs. `composer run dev` starts one. With `MAIL_MAILER=log` they are written to `storage/logs/laravel.log` instead of being sent.
+Emails are queued, so they only go out while a queue worker runs. `composer run dev` starts one, or run `php artisan queue:listen` on its own.
+
+`MAIL_MAILER` decides where they go:
+
+- `log` writes them to `storage/logs/laravel.log`
+- `smtp` shows them in Laravel Herd's Mails window, with the host and port from `.env.example`
+- `postmark` really sends them, and is for production only
 
 The scheduler sends event reminders the day before. To try it locally, run `php artisan events:send-reminders`.
 

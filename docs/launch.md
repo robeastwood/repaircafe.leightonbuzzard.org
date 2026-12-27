@@ -6,6 +6,7 @@ How to set up hosting, carry the old site's data over and switch the domain. Wri
 
 - [ ] Terms of service written in `resources/markdown/terms-of-service.md`
 - [ ] Privacy policy checked. The site now holds accounts, sends event emails and uses Cloudflare Turnstile
+- [ ] Postmark account approved, and the sending domain verified
 - [ ] Turnstile widget created in Cloudflare for the live domain, giving a site key and a secret key
 - [ ] The old site's `APP_KEY`, so that people with two-factor login keep it
 - [ ] List of accounts the import will skip looked over (see "Rehearse")
@@ -22,7 +23,6 @@ Create an application from the GitHub repository, with two environments: `stagin
 | Database | Laravel MySQL 8.4. Set backups to at least 7 days for production |
 | Queue | Add compute, then **Managed queue** |
 | Scheduler | On, for the App cluster. It sends the event reminders |
-| Email | Add resource, then **Emails** (Resend), and verify the sending domain |
 
 Build commands:
 
@@ -42,9 +42,19 @@ php artisan permissions:sync
 
 Cloud restarts the queue by itself. Don't add `queue:restart`, `optimize:clear` or `storage:link`.
 
+### Email, with Postmark
+
+1. In Postmark, create a server for the live site.
+2. Add the sending domain, and add the DNS records it shows you (DKIM and Return-Path). Wait until both are verified.
+3. Ask Postmark to approve the account. New accounts may not be able to email other people's addresses until that is done, so allow a few days.
+4. Tell them that organisers can email everyone signed up for an event, and ask whether that may use the transactional stream. If not, those messages need a broadcast stream, with an unsubscribe link, before they are used.
+5. Copy the server's API token for the settings below.
+
+Don't add Cloud's own **Emails** resource. It sets `MAIL_MAILER` to a different provider.
+
 ## 2. Environment variables
 
-Cloud adds the database, queue and email settings. Add these, then redeploy:
+Cloud adds the database and queue settings. Add these, then redeploy:
 
 | Variable | Value |
 |---|---|
@@ -57,11 +67,15 @@ Cloud adds the database, queue and email settings. Add these, then redeploy:
 | `APP_LOCALE` | `en_GB` |
 | `SESSION_SECURE_COOKIE` | `true` |
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `cache` and `database`. The default does not work on Cloud |
+| `MAIL_MAILER` | `postmark` for production, `log` for staging |
+| `POSTMARK_API_KEY` | The Postmark server's API token. Production only |
+| `MAIL_FROM_ADDRESS` | An address on the domain verified in Postmark |
+| `MAIL_FROM_NAME` | `"${APP_NAME}"` |
 | `MAIL_CONTACT_ADDRESS` | Where contact form messages and email replies go |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | From Cloudflare |
 | `VITE_APP_NAME` | `"${APP_NAME}"` |
 
-**On staging, also set `MAIL_MAILER=log`.** It will hold real people's addresses, and this stops it emailing them.
+**Staging must keep `MAIL_MAILER=log`.** It will hold real people's addresses, and this stops it emailing them.
 
 ## 3. Rehearse on staging
 
