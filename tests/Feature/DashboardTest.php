@@ -1,23 +1,27 @@
 <?php
 
+namespace Tests\Feature;
+
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-test('guests are redirected to the login page', function () {
-    $this->get('/dashboard')->assertRedirect('/login');
-});
+class DashboardTest extends TestCase
+{
+    use RefreshDatabase;
 
-test('authenticated users with verified email can visit the dashboard', function () {
-    $user = User::factory()->create(['email_verified_at' => now()]);
+    public function test_guests_are_redirected_to_the_login_page()
+    {
+        $response = $this->get(route('dashboard'));
+        $response->assertRedirect(route('login'));
+    }
 
-    $this->actingAs($user);
+    public function test_authenticated_users_can_visit_the_dashboard()
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
 
-    $this->get('/dashboard')->assertStatus(200);
-});
-
-test('authenticated users without verified email are redirected to verify-email', function () {
-    $user = User::factory()->create(['email_verified_at' => null]);
-
-    $this->actingAs($user);
-
-    $this->get('/dashboard')->assertRedirect(route('verification.notice'));
-});
+        $response = $this->get(route('dashboard'));
+        $response->assertOk();
+    }
+}

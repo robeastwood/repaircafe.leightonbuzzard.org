@@ -1,66 +1,203 @@
 @import 'tailwindcss';
-@import '../../vendor/livewire/flux/dist/flux.css';
 
-@source '../views';
+@import 'tw-animate-css';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
-@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@source '../../storage/framework/views/*.php';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+@theme inline {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
 
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f5f5f5;
-    --color-zinc-200: #e5e5e5;
-    --color-zinc-300: #d4d4d4;
-    --color-zinc-400: #a3a3a3;
-    --color-zinc-500: #737373;
-    --color-zinc-600: #525252;
-    --color-zinc-700: #404040;
-    --color-zinc-800: #262626;
-    --color-zinc-900: #171717;
-    --color-zinc-950: #0a0a0a;
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@layer theme {
-    .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
-    }
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.29 0.015 40);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.29 0.015 40);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.29 0.015 40);
+    --primary: oklch(0.52 0.16 25);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.96 0.008 50);
+    --secondary-foreground: oklch(0.29 0.015 40);
+    --muted: oklch(0.96 0.008 50);
+    --muted-foreground: oklch(0.48 0.015 40);
+    --accent: oklch(0.96 0.008 50);
+    --accent-foreground: oklch(0.29 0.015 40);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.9 0.008 50);
+    --input: oklch(0.8 0.01 50);
+    --ring: oklch(0.62 0.13 25);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --brand: #342a26;
+    --brand-foreground: oklch(0.98 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.975 0.006 50);
+    --sidebar-foreground: oklch(0.29 0.015 40);
+    --sidebar-primary: oklch(0.52 0.16 25);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.93 0.01 50);
+    --sidebar-accent-foreground: oklch(0.29 0.015 40);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: oklch(0.2 0.01 40);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.24 0.012 40);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.24 0.012 40);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.7 0.14 25);
+    --primary-foreground: oklch(0.2 0.02 25);
+    --secondary: oklch(0.3 0.012 40);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.3 0.012 40);
+    --muted-foreground: oklch(0.75 0.012 50);
+    --accent: oklch(0.3 0.012 40);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.75 0.17 25);
+    --border: oklch(0.36 0.012 40);
+    --input: oklch(0.45 0.012 40);
+    --ring: oklch(0.7 0.14 25);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.23 0.012 40);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.7 0.14 25);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.3 0.012 40);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.36 0.012 40);
+    --sidebar-ring: oklch(0.439 0 0);
+    --brand: oklch(0.32 0.015 40);
+    --brand-foreground: oklch(0.98 0 0);
 }
 
 @layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
 
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+    /* Keeps what is focused clear of the bottom bar on phones. */
+    html {
+        @apply scroll-pb-24 md:scroll-pb-0;
+    }
+
+    body {
+        @apply bg-background text-foreground;
     }
 }
 
-[data-flux-field]:not(ui-radio, ui-checkbox) {
-    @apply grid gap-2;
-}
+/* Policy pages, written in Markdown. */
+@layer components {
+    .prose {
+        @apply max-w-prose leading-relaxed;
 
-[data-flux-label] {
-    @apply  !mb-0 !leading-tight;
-}
+        & > * + * {
+            @apply mt-4;
+        }
 
-input:focus[data-flux-control],
-textarea:focus[data-flux-control],
-select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
-}
+        & h1 {
+            @apply text-3xl font-semibold tracking-tight;
+        }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
+        & h2 {
+            @apply mt-10 text-xl font-semibold;
+        }
+
+        & h3 {
+            @apply mt-8 text-lg font-semibold;
+        }
+
+        & ul {
+            @apply list-disc space-y-2 pl-6;
+        }
+
+        & a {
+            @apply underline underline-offset-4;
+        }
+
+        & hr {
+            @apply mt-10;
+        }
+
+        & table {
+            @apply w-full text-left;
+        }
+
+        & th,
+        & td {
+            @apply border-b py-3 pr-4 align-top;
+        }
+
+        & th {
+            @apply font-semibold;
+        }
+    }
+}

@@ -2,71 +2,57 @@
 
 namespace App\Policies;
 
+use App\Enums\Permission;
 use App\Models\Item;
 use App\Models\User;
 
 class ItemPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Seeing everyone's items. Listing your own needs no permission.
      */
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->can(Permission::ViewAnyItem);
     }
 
-    /**
-     * Determine whether the user can view the model.
-     */
     public function view(User $user, Item $item): bool
     {
-        // Non-super-admins cannot view soft-deleted items
-        if ($item->trashed() && ! $user->can('super-admin')) {
-            return false;
-        }
+        return $item->isOwnedBy($user) || $user->can(Permission::ViewAnyItem);
+    }
 
+    public function create(User $user): bool
+    {
         return true;
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
-    public function create(User $user): bool
-    {
-        return $user->can('manage-items');
-    }
-
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(User $user, Item $item): bool
     {
-        return $item->user_id === $user->id || $user->can('manage-items');
+        return $item->isOwnedBy($user) || $user->can(Permission::ManageItems);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Owners may remove an item until it has been to an event. After that it
+     * is part of the repair history.
      */
     public function delete(User $user, Item $item): bool
     {
-        return $item->user_id === $user->id || $user->can('manage-items');
+        return $user->can(Permission::ManageItems)
+            || ($item->isOwnedBy($user) && ! $item->hasBeenCheckedIn());
     }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
     public function restore(User $user, Item $item): bool
     {
-        // Only super-admins can restore soft-deleted items
-        return $user->can('super-admin');
+        return $user->can(Permission::RestoreRecords);
     }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Item $item): bool
+    public function addNote(User $user, Item $item): bool
     {
-        // Only super-admins can force delete items
-        return $user->can('super-admin');
+        return $item->isOwnedBy($user) || $user->can(Permission::AddItemNotes);
+    }
+
+    public function updateStatus(User $user, Item $item): bool
+    {
+        return $user->can(Permission::UpdateItemStatus);
     }
 }

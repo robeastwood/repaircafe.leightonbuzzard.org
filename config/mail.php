@@ -46,7 +46,7 @@ return [
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
-            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
         'ses' => [
@@ -55,7 +55,8 @@ return [
 
         'postmark' => [
             'transport' => 'postmark',
-            // 'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),
+            // Left empty, Postmark uses the server's main transactional stream.
+            'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),
             // 'client' => [
             //     'timeout' => 5,
             // ],
@@ -85,6 +86,7 @@ return [
                 'smtp',
                 'log',
             ],
+            'retry_after' => 60,
         ],
 
         'roundrobin' => [
@@ -93,6 +95,7 @@ return [
                 'ses',
                 'postmark',
             ],
+            'retry_after' => 60,
         ],
 
     ],
@@ -110,7 +113,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
     /*
@@ -118,10 +121,17 @@ return [
     | Contact Form Address
     |--------------------------------------------------------------------------
     |
-    | This is the email address where contact form submissions will be sent.
+    | Messages sent through the public contact form are delivered here.
     |
     */
 
-    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'hello@example.com'),
+    'markdown' => [
+        // resources/views/vendor/mail/html/themes/repaircafe.css
+        'theme' => 'repaircafe',
+        'paths' => [resource_path('views/vendor/mail')],
+        'extensions' => [],
+    ],
+
+    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'repaircafe@leightonbuzzard.org'),
 
 ];

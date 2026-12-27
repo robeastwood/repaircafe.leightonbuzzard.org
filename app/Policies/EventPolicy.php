@@ -2,71 +2,68 @@
 
 namespace App\Policies;
 
+use App\Enums\Permission;
 use App\Models\Event;
 use App\Models\User;
 
 class EventPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Events are public, including to people who are not signed in.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
-        return $user->can('manage-events');
+        return true;
+    }
+
+    public function view(?User $user, Event $event): bool
+    {
+        return true;
     }
 
     /**
-     * Determine whether the user can view the model.
+     * Seeing who is coming to fix and help. Everyone else sees numbers only.
      */
-    public function view(User $user, Event $event): bool
+    public function viewTeam(User $user, Event $event): bool
     {
-        // Non-super-admins cannot view soft-deleted events
-        if ($event->trashed() && ! $user->can('super-admin')) {
-            return false;
-        }
-
-        return $user->can('manage-events');
+        return $user->canAny([Permission::FixAtEvents, Permission::HelpAtEvents, Permission::ManageEvents]);
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(User $user): bool
     {
-        return $user->can('manage-events');
+        return $user->can(Permission::ManageEvents);
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(User $user, Event $event): bool
     {
-        return $user->can('manage-events');
+        return $user->can(Permission::ManageEvents);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Once items have been checked in, the event is part of the repair history.
      */
     public function delete(User $user, Event $event): bool
     {
-        return $user->can('manage-events');
+        return $user->can(Permission::ManageEvents) && ! $event->hasCheckedInItems();
     }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
     public function restore(User $user, Event $event): bool
     {
-        // Only super-admins can restore soft-deleted events
-        return $user->can('super-admin');
+        return $user->can(Permission::RestoreRecords);
     }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Event $event): bool
+    public function checkIn(User $user, Event $event): bool
     {
-        // Only super-admins can force delete events
-        return $user->can('super-admin');
+        return $user->can(Permission::CheckInItems);
+    }
+
+    public function printCards(User $user, Event $event): bool
+    {
+        return $user->can(Permission::PrintItemCards);
+    }
+
+    public function email(User $user, Event $event): bool
+    {
+        return $user->can(Permission::EmailAttendees);
     }
 }

@@ -2,46 +2,41 @@
 
 namespace Database\Factories;
 
+use App\Enums\ItemStatus;
+use App\Enums\PowerSource;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Item>
+ * @extends Factory<Item>
  */
 class ItemFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
-        $category = Category::all()->random();
-
         return [
-            'user_id' => User::all()->random()->id,
-            'category_id' => $category->id,
-            'status' => $this->faker->randomElement(array_keys(Item::statusOptions())),
-            'description' => $this->faker->words(3, true),
-            'issue' => $this->faker->paragraph(),
-            'powered' => $category->powered,
+            'user_id' => User::factory(),
+            'category_id' => Category::factory(),
+            'status' => ItemStatus::Broken,
+            'powered' => fake()->randomElement(PowerSource::cases()),
+            'description' => fake()->words(3, true),
+            'issue' => fake()->paragraph(),
+            'disclaimer_accepted_at' => now(),
         ];
     }
 
     /**
-     * Items not belonging to a registered user
-     *
-     * @return $this
+     * Brought in by someone without an account.
      */
-    public function annon(): static
+    public function withoutOwner(): static
     {
-        return $this->state(function (array $attributes) {
-            return [
-                'user_id' => null,
-            ];
-        });
+        return $this->state(['user_id' => null]);
+    }
+
+    public function status(ItemStatus $status): static
+    {
+        return $this->state(['status' => $status]);
     }
 }
