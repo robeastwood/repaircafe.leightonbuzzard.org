@@ -1,5 +1,40 @@
 # Repair Cafe Leighton Buzzard
 
-A website & event management app for the repair cafe
+Website and event management app for the repair cafe: guests register items and book them into events, volunteers check them in, fixers record what happened, and admins manage people, events and reports.
 
-https://repaircafe.leightonbuzzard.org
+Live site: https://repaircafe.leightonbuzzard.org
+
+## Stack
+
+PHP 8.6, Laravel 13, Inertia 3, Vue 3 with TypeScript, Tailwind CSS 4, MySQL 8.4, Pest.
+
+## Set up locally
+
+1. Copy `.env.example` to `.env` and set the database details.
+2. `composer install && npm install`
+3. `php artisan key:generate`
+4. Create the database, then `php artisan migrate --seed`
+5. `composer run dev`
+
+With Laravel Herd the site is served from the folder name, for example http://repaircafe-rebuild.test.
+
+## Checks
+
+| Command | What it runs |
+|---|---|
+| `composer ci:check` | Everything CI runs |
+| `php artisan test` | Tests only |
+| `composer lint` | PHP formatting |
+| `npm run check:fix` | Front-end lint and formatting |
+
+## AI-assisted development
+
+Laravel Boost is installed. Run `php artisan boost:install` once to generate the local agent files, which are not committed. Shared project rules live in `.ai/rules`.
+
+## Earlier versions
+
+The tags `legacy-v1` (Laravel 9, Livewire) and `legacy-filament` (Laravel 12, Filament) mark the versions this one replaces.
+
+## Licence
+
+[MIT](LICENSE)
