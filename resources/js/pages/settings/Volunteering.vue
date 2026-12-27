@@ -118,7 +118,7 @@ defineProps<{
                     name="skills[]"
                     :value="String(skill.id)"
                     :default-value="mySkills.includes(skill.id)"
-                    class="size-5"
+                    class="-mt-0.5"
                 />
                 <Label :for="`skill-${skill.id}`" class="leading-normal">{{
                     skill.name

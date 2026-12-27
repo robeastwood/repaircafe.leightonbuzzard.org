@@ -68,3 +68,6 @@ Route::redirect('events/{event}/checkin', '/events/{event}/check-in')->whereNumb
 
 require __DIR__.'/settings.php';
 require __DIR__.'/admin.php';
+
+// Runs the web middleware for unknown addresses too, so the error page works.
+Route::fallback(fn () => abort(404));

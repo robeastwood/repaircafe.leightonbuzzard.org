@@ -61,7 +61,7 @@ defineProps<{ name: string; email: string; url: string }>();
         </div>
         <div class="grid gap-2">
             <div class="flex items-start gap-3">
-                <Checkbox id="terms" name="terms" value="1" class="mt-0.5" />
+                <Checkbox id="terms" name="terms" value="1" class="-mt-0.5" />
                 <Label for="terms" class="block leading-normal font-normal">
                     I agree to the
                     <a

@@ -15,7 +15,7 @@ defineProps<{ error?: string; forVisitor?: boolean }>();
                 id="disclaimer"
                 name="disclaimer"
                 value="1"
-                class="mt-0.5 size-5"
+                class="-mt-0.5"
                 :aria-invalid="!!error"
             />
             <Label for="disclaimer" class="block leading-normal font-normal">

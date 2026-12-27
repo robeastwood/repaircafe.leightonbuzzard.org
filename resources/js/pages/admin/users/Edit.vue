@@ -137,7 +137,7 @@ defineProps<{
                         :value="String(role.id)"
                         :default-value="person.roles.includes(role.id)"
                         :disabled="!role.can_assign"
-                        class="mt-0.5 size-5"
+                        class="-mt-0.5"
                     />
                     <Label :for="`role-${role.id}`" class="grid gap-1">
                         {{ role.name }}

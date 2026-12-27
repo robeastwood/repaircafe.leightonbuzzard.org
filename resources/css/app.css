@@ -144,6 +144,11 @@
         @apply border-border outline-ring/50;
     }
 
+    /* Keeps what is focused clear of the bottom bar on phones. */
+    html {
+        @apply scroll-pb-24 md:scroll-pb-0;
+    }
+
     body {
         @apply bg-background text-foreground;
     }

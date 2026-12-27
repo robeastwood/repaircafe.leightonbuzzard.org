@@ -81,6 +81,14 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
+        // Fortify limits logging in, but not the forms that create accounts or
+        // send email. Generous, as a whole venue may share one address.
+        RateLimiter::for('account-forms', function (Request $request) {
+            return $request->isMethod('POST') && $request->is('register', 'forgot-password', 'reset-password')
+                ? Limit::perMinute(10)->by($request->ip())
+                : Limit::none();
+        });
+
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });

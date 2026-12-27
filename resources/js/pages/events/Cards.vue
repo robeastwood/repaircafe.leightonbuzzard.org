@@ -14,7 +14,7 @@ const print = () => window.print();
 <template>
     <Head :title="`Item cards, ${longDate(event.starts_at)}`" />
 
-    <div class="grid gap-6 p-4 md:p-6 print:block print:p-0">
+    <main class="grid gap-6 p-4 md:p-6 print:block print:p-0">
         <header
             class="flex flex-wrap items-start justify-between gap-4 print:hidden"
         >
@@ -65,7 +65,7 @@ const print = () => window.print();
                 </dl>
             </article>
         </div>
-    </div>
+    </main>
 </template>
 
 <!-- Always black on white, so the preview matches the paper. -->

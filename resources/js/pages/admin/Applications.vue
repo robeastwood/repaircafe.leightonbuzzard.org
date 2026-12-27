@@ -96,7 +96,7 @@ const decide = (decision: 'approved' | 'declined', applications: number[]) => {
             <label class="flex items-center gap-3">
                 <Checkbox
                     :model-value="allChosen"
-                    class="size-5 bg-background"
+                    class="bg-background"
                     @update:model-value="(on) => toggleAll(on === true)"
                 />
                 Choose all {{ approvable.length }}
@@ -120,7 +120,7 @@ const decide = (decision: 'approved' | 'declined', applications: number[]) => {
                     :model-value="chosen.includes(application.id)"
                     :disabled="!application.can_approve"
                     :aria-label="`Choose ${application.name}, ${application.role}`"
-                    class="mt-0.5 size-5"
+                    class="-mt-0.5"
                     @update:model-value="
                         (on) => toggle(application.id, on === true)
                     "

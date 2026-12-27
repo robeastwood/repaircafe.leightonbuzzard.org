@@ -34,7 +34,7 @@ defineProps<{
                     name="tell_people"
                     value="1"
                     :default-value="true"
-                    class="mt-0.5 size-5"
+                    class="-mt-0.5"
                 />
                 <Label for="tell_people" class="grid gap-1">
                     Email the

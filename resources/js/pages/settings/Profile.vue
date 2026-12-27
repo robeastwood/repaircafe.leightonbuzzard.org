@@ -121,7 +121,7 @@ const user = computed(() => page.props.auth.user as User);
                 name="wants_event_reminders"
                 value="1"
                 :default-value="user.wants_event_reminders"
-                class="size-5"
+                class="-mt-0.5"
             />
             <Label for="wants_event_reminders" class="leading-normal"
                 >Remind me the day before an event</Label

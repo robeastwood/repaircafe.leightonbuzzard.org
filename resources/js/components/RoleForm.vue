@@ -46,7 +46,7 @@ defineProps<{
                 name="is_open_to_applications"
                 value="1"
                 :default-value="role?.is_open_to_applications"
-                class="mt-0.5 size-5"
+                class="-mt-0.5"
             />
             <Label for="is_open_to_applications" class="grid gap-1">
                 People can offer to take on this role
@@ -71,7 +71,7 @@ defineProps<{
                         role?.permissions.includes(permission.value)
                     "
                     :disabled="!permission.can_grant"
-                    class="size-5"
+                    class="-mt-0.5"
                 />
                 <Label :for="permission.value" class="leading-normal">{{
                     permission.label

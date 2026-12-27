@@ -145,7 +145,7 @@ const otherRepairers = computed(() => {
                         <div class="min-w-0">
                             <Link
                                 :href="showItem(item.id)"
-                                class="font-semibold break-words underline underline-offset-4"
+                                class="inline-block min-h-6 font-semibold break-words underline underline-offset-4"
                                 >{{ item.description }}</Link
                             >
                             <p class="text-sm text-muted-foreground">
