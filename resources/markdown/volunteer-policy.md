@@ -8,11 +8,11 @@ This Volunteer Policy demonstrates our commitment to our volunteers, our consist
 
 ## Introduction
 
-The Repair Café Leighton Buzzard is a volunteer-led community project that offers a range of social, environmental  and economic benefits to its local community. Our main aim is to enable the repairing of a personal or household possession instead of throwing it away. We offer a social meeting place where people of all ages and backgrounds can bring their damaged, broken or torn possessions to be repaired. This means we recognise and value those who have a wide range of hands-on practical and interpersonal skills and rely on a committed team of volunteers to deliver and maintain a high-quality and reliable repair and advice service. There is no charge but visitors are welcome  to leave a donation.
+The Repair Café Leighton Buzzard is a volunteer-led community project that offers a range of social, environmental and economic benefits to its local community. Our main aim is to enable the repairing of a personal or household possession instead of throwing it away. We offer a social meeting place where people of all ages and backgrounds can bring their damaged, broken or torn possessions to be repaired. This means we recognise and value those who have a wide range of hands-on practical and interpersonal skills and rely on a committed team of volunteers to deliver and maintain a high-quality and reliable repair and advice service. There is no charge but visitors are welcome to leave a donation.
 
 ## Recruitment
 
-Volunteers are recruited by word of mouth, by the publicity we send out and our website, or as the result of visiting the Repair Café.. New volunteers are invited to visit an event and asked to complete a Volunteer Application form giving their contact details, information on the skills they can offer and the reason they wish to volunteer. They are also asked to disclose any serious health issues and to complete  an Emergency Contact form.
+Volunteers are recruited by word of mouth, by the publicity we send out and our website, or as the result of visiting the Repair Café. New volunteers are invited to visit an event and asked to complete a Volunteer Application form giving their contact details, information on the skills they can offer and the reason they wish to volunteer. They are also asked to disclose any serious health issues and to complete an Emergency Contact form.
 
 We do not carry out DBS checks or take up references. We may ask volunteers to assist a more experienced member at their first session, or at any time if they need more support.
 
@@ -28,7 +28,7 @@ Totally Leighton Buzzard is committed to the promotion of equal opportunities th
 
 ## Health and Safety
 
-Totally Leighton Buzzard accepts that it has a duty of care to avoid exposing our volunteers and to any risks which may affect their health, safety and well-being. The Emergency Contact form completed by all volunteers names a relative or friend who can be contacted in the event of an emergency. A Risk Assessment covering the normal activities undertaken at Repair Café sessions is available to all volunteers on request. This is reviewed and updated on an annual basis.
+Totally Leighton Buzzard accepts that it has a duty of care to avoid exposing our volunteers to any risks which may affect their health, safety and well-being. The Emergency Contact form completed by all volunteers names a relative or friend who can be contacted in the event of an emergency. A Risk Assessment covering the normal activities undertaken at Repair Café sessions is available to all volunteers on request. This is reviewed and updated on an annual basis.
 
 All volunteers are expected to take responsibility for their own health and safety whilst on the premises and follow the correct safety procedures when fulfilling their Repair Café roles.
 
@@ -78,7 +78,7 @@ d. Repairers are expected to involve the client in the repair of the item as muc
 
 e. It is not the policy of the Repair Café that repairers should take items home in order to complete a repair. Should a repairer wish to make a private arrangement with a client, it is at the sole discretion and responsibility of the repairer and contact details should be exchanged. As a precaution, it is preferable to and inform the management team that such an arrangement has been made.
 
-f. visitors are not supposed to leave an item with a repairer and collect it later.  Should a visitor wish to do this, repairers should refer to Edwina for a decision, as this situation may be acceptable in extenuating circumstances.
+f. Visitors are not supposed to leave an item with a repairer and collect it later. Should a visitor wish to do this, repairers should refer to Edwina for a decision, as this situation may be acceptable in extenuating circumstances.
 
 ## Roles and Responsibilities of Reception / Front-of-House
 
@@ -98,9 +98,9 @@ Volunteers have a responsibility to:
 
 - Direct clients to the café area after registration and keep them regularly informed in the event of any delay in moving to the repair zone;
 
-- Ensure that clients' items for repair are stored safely and do not present a trip hazard in the café or reception area.
+- Ensure that clients' items for repair are stored safely and do not present a trip hazard in the café or reception area;
 
-- If someone arrives with a pet please advise them that pets are not allowed on the premises
+- If someone arrives with a pet please advise them that pets are not allowed on the premises.
 
 ## Role and Responsibilities of the Organisers
 

@@ -1,62 +1,64 @@
-# Privacy Policy for Totally Leighton Buzzard
+# Privacy Policy
 
-Totally Leighton Buzzard is a local community group, and runs Repair Cafe Leighton Buzzard. We are committed to protecting your privacy and to handling your personal information safely and responsibly, in line with the UK General Data Protection Regulation (UK GDPR) and other relevant law.
+How we collect, use, and protect your personal information in accordance with UK GDPR.
 
-This policy explains what information we hold about you, why we need it, who can see it and what your rights are.
+In accordance with the UK's General Data Protection Regulation (UK GDPR and other relevant legislation) and as a responsible local community group, Totally Leighton Buzzard is committed to protecting your privacy and to making sure all your personal information is handled in a safe and responsible way.
+
+This policy explains more about why we need or hold your data, our purpose in holding personal data and what your rights are and how we aim to adhere to excellent data protection principles as a community group.
+
+## Definition of Personal Data
+
+Personal Data means any information that can be used to identify a person -- such as name, address, telephone number etc. By providing your personal data, you agree that we can use it in accordance with this policy. Please make sure you take time to read our policy and understand it.
 
 ## Who we are
 
-Totally Leighton Buzzard (including Repair Cafe Leighton Buzzard) is responsible for your information.
+Totally Leighton Buzzard (including the Repair Cafe Leighton Buzzard)
 
-Email: totallylocallyleightonbuzzard@outlook.com
+Email: [repaircafe@leightonbuzzard.org](mailto:repaircafe@leightonbuzzard.org)
 
-## What we collect
+## When and what information we collect
 
-Personal data means any information that can be used to identify you. We only collect what we need, and we don't collect information we have no use for.
+You provide personal information such as your name and email address when you either email, make an online enquiry or register to attend one of our Repair Café events or one of our other community events.
 
-**When you have an account on this website**, we hold:
+We also collect personal information if you want to become a volunteer.
+
+We will only collect, store and use the minimum amount of data that we need for clear purposes, and will not collect, store or use data that we do not need.
+
+We will only collect, store and use data for:
+
+- Purposes for which an individual has given explicit consent, or
+- Purposes that are in our group's legitimate interests, or
+- To protect someone's life, or
+- To comply with legal obligations
+
+Your information may be stored securely on a third party website (eg Google Drive) for administration purposes, such as issuing of a newsletter or to advise you of group activities.
+
+Your information is never shared or passed on to any other third party groups, organisations or individuals without your consent. The companies that help us run this website are listed below. They handle information only to provide that service to us.
+
+## Information held by this website
+
+**When you have an account**, we hold:
 
 - your name and email address
-- your password, stored in a scrambled form that nobody can read
+- your password, stored in a scrambled form that nobody can read, and anything needed for extra login security if you turn it on
 - the items you register, what is wrong with them, and when you accepted the repair disclaimer
 - the events you book items into or sign up for
 - the notes that you and our volunteers write about each repair, and how it turned out
-- your choices about which emails you get
-- if you turn on extra login security, the information needed to make it work
 
 **When you come to an event without an account**, a volunteer may write down your name and the details of your item. If you give an email address, we use it to make you an account and send you a link so that you can use it.
 
-**When you volunteer**, we also hold what you tell us when you offer to help, your skills, the roles you have been given, and the events and repairs you have helped with.
+**When you volunteer**, we also hold what you tell us when you offer to help, your skills, your roles, and the events and repairs you have helped with.
 
-**When you contact us**, by email or with the form on this website, we receive your name, your email address and your message.
+**While you visit the website**, we record your internet (IP) address and the type of browser you use, to keep the website secure.
 
-**When you use this website**, we record your internet (IP) address and the type of browser you use for as long as your visit lasts. We use this to keep the website secure.
-
-We also collect information when you make an enquiry about, or book for, our other community events, such as Fun Palaces.
-
-## Why we use it, and what allows us to
-
-| What we do                                                       | What allows us to under UK GDPR                                                                |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Run your account, bookings and repairs, and email you about them | Our legitimate interest in running the events you ask to take part in                          |
-| Keep a record that you accepted the repair disclaimer            | Our legitimate interest in managing risk                                                       |
-| Organise volunteers                                              | Our legitimate interest in running safe, well-staffed events                                   |
-| Count how many items we see and repair                           | Our legitimate interest in showing what the group achieves. These figures do not name visitors |
-| Protect the website from misuse                                  | Our legitimate interest in keeping it secure                                                   |
-| Send newsletters or marketing                                    | Your consent, which you can withdraw at any time                                               |
-
-We may also use information to comply with the law, or to protect someone's life.
-
-## Who can see it
+### Who can see it
 
 - **Visitors to the website** see how many people and items are booked into an event, and which skills are available. They do not see anyone's name.
 - **You** see your own items, and the names of volunteers who write notes about them.
 - **Approved fixers and volunteers** see the items people have registered and their owners' names, the repair notes, and who is helping at each event. Volunteers who check people in can also search for visitors by name or email address.
 - **Organisers** can see and manage accounts.
 
-We do not sell your information, or pass it to anyone else for marketing.
-
-We use these companies to provide our services. They may only use your information to do that job for us:
+### Companies that help us run it
 
 - **Laravel Cloud** hosts this website and its database, in London.
 - **Postmark** sends our emails, so it handles your name, email address and what the email says.
@@ -64,57 +66,52 @@ We use these companies to provide our services. They may only use your informati
 
 Some of these companies may handle information outside the UK, including in the United States. Where they do, the law requires safeguards to be in place to protect it.
 
-When you choose a password, we check it against a public list of stolen passwords. Neither your password nor your name leaves this website when we do that.
+### Emails it sends
 
-We may also keep information securely on another company's service, such as Google Drive, for administration.
+We email you about your bookings, and about events you have signed up for if they change or are cancelled. Organisers may also send a message about an event to the people coming to it. You can turn off event reminders and news about repairs in your settings.
 
-## Emails from us
+### Cookies
 
-If you have an account, we email you about your bookings, and about events you have signed up for if they change or are cancelled. Organisers may also send a message about an event to the people coming to it.
+This website only uses cookies that it needs in order to work. They keep you logged in, protect the forms you fill in, and remember how you like the website to look. We do not use cookies for advertising or to track you.
 
-You can turn off event reminders and news about your repairs in your settings.
+### Deleting your account
 
-We only send newsletters or marketing if you have agreed to them.
+You can delete your account at any time in your settings. We then delete your name, email address, event sign-ups, skills and roles. The items you registered, the events they went to and their repair notes stay in our records without your name, so that we can still see what has been repaired. If a description or note mentions you, or you came to an event without an account, ask us and we will remove your details.
 
-## Cookies
+## How your information is used
 
-We only use cookies that the website needs in order to work. They keep you logged in, protect the forms you fill in, and remember how you like the website to look. We do not use cookies for advertising or to track you, and we do not use analytics.
+Our use of your personal data will always have a lawful basis. Your data will be used because you have consented to our use of your personal data and because it is in our legitimate interests.
 
-## How long we keep it
+We require your details to understand and respond to your enquiry, to provide you with a prompt and reliable service, and to send marketing communications and/or newsletters when they become available and if you have opted in to receive them.
 
-We keep your account for as long as you want it. You can delete it yourself at any time in your settings.
+## Who has access to your information?
 
-When you delete your account, we delete your name, email address, event sign-ups, skills and roles. The items you registered, the events they went to and their repair notes stay in our records without your name, so that we can still see what has been repaired. If a description or note mentions you, ask us and we will remove that too.
+We will not sell, distribute, or lease your personal information to third parties. Any personal information we request will be safeguarded under current legislation.
 
-If you came to an event without an account, we keep your name with your item until you ask us to remove it.
+Your personal data will be kept for as long as it is needed in order to use it as described in this privacy policy, and/or for as long as we have your permission to keep it. Personal data can be deleted on request.
 
-Deleted information may stay in our backups for a short time before those are deleted as well.
+## Your choices
 
-## Your rights
+You have a choice about whether or not you wish to receive information from us. We will not contact you for marketing purposes by email unless you have given your prior consent. We will not pass your details to any third parties for marketing purposes. Also, you can change your marketing preferences at any time by contacting us by email.
 
-You have the right to:
+You have a right to request a copy of the personal information we hold about you and have any inaccuracies corrected. Any such requests should be made via email.
 
-- ask for a copy of the information we hold about you
-- have anything that is wrong corrected
-- ask us to delete your information
-- ask us to limit how we use it, or object to how we use it
-- ask for a copy that you can take to another service
-- withdraw your consent, where we rely on it
+To withdraw your consent to us using your personal data at any time, and to request that we delete it, please email the group.
 
-You can see and change most of your information by logging in. For anything else, please email us at totallylocallyleightonbuzzard@outlook.com. We will answer within one month.
-
-If you are unhappy with how we have handled your information, please tell us so that we can try to put it right. You can also complain to the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/) at any time.
+We will not keep your personal data for any longer than is necessary.
 
 ## Security
 
-We take suitable steps to protect your information. This website uses an encrypted connection, only approved people can see other people's details, and any computers used by the group are password protected.
+Data security is very important to us. We have taken suitable measures to safeguard and secure data collected, such as ensuring that any computers used by the group are password protected.
 
-If there is ever a data breach, we will work to put it right and to stop it happening again. We will report a serious breach that may put people's rights or freedoms at risk to the Information Commissioner's Office within 72 hours, and tell the people affected.
+We will endeavour not to have data breaches. In the event of a data breach, we will endeavour to rectify the breach by getting any lost or shared data back. We will evaluate our processes and understand how to avoid it happening again. Serious data breaches which may risk someone's personal rights or freedoms will be reported to the Information Commissioner's Office within 72 hours, and to the individual concerned.
 
-## Changes to this policy
+## Review of this policy
 
-We review this policy regularly and always welcome your comments. If we change it in a way that affects you, we will let you know.
+We keep this policy under regular review and always welcome your comments. If you have concerns about this our privacy policy or believe that Totally Leighton Buzzard has not adhered to this policy, please contact us and we will take reasonable efforts to promptly determine and remedy any issue.
+
+You can also complain to the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/) at any time.
 
 ---
 
-_December 2026 - Totally Leighton Buzzard_
+_Totally Leighton Buzzard - 9 February 2023. Information about this website added December 2026._

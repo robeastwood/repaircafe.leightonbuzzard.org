@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import { useTemplateRef } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PageHeader from '@/components/PageHeader.vue';
@@ -10,6 +10,9 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/composables/useAuth';
 import { store } from '@/routes/contact';
+import { index as events } from '@/routes/events';
+
+defineProps<{ email: string }>();
 
 const { user } = useAuth();
 const turnstile = useTemplateRef('turnstile');
@@ -20,9 +23,52 @@ const turnstile = useTemplateRef('turnstile');
 
     <div class="grid max-w-xl gap-8 p-4 py-8 md:p-6">
         <PageHeader
-            title="Contact us"
-            description="Ask us anything about events, repairs or helping out."
+            title="Contact Us"
+            description="Get in touch with the organisers"
         />
+        <dl class="grid gap-4">
+            <div>
+                <dt class="font-semibold">Email</dt>
+                <dd>
+                    <a
+                        :href="`mailto:${email}`"
+                        class="break-all underline underline-offset-4"
+                        >{{ email }}</a
+                    >
+                </dd>
+            </div>
+            <div>
+                <dt class="font-semibold">Facebook</dt>
+                <dd>
+                    <a
+                        href="https://www.facebook.com/groups/repaircafelb"
+                        class="underline underline-offset-4"
+                        >Repair Café LB Facebook Group</a
+                    >
+                </dd>
+            </div>
+            <div>
+                <dt class="font-semibold">Location</dt>
+                <dd>
+                    Come say hello at one of our
+                    <Link :href="events()" class="underline underline-offset-4"
+                        >events</Link
+                    >! Check the details of each event to find out where it’s
+                    being held
+                </dd>
+            </div>
+        </dl>
+        <div class="grid gap-3">
+            <h2 class="text-lg font-semibold">Send Us a Message</h2>
+            <h3 class="font-semibold">What can we help you with?</h3>
+            <ul class="list-disc space-y-1 pl-6">
+                <li>Questions about bringing items for repair</li>
+                <li>Volunteering opportunities</li>
+                <li>Event dates and locations</li>
+                <li>General inquiries about our services</li>
+                <li>Partnerships and collaborations</li>
+            </ul>
+        </div>
         <Form
             v-bind="store.form()"
             :reset-on-success="['subject', 'message']"

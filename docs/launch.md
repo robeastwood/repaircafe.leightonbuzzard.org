@@ -45,7 +45,7 @@ Cloud restarts the queue by itself. Don't add `queue:restart`, `optimize:clear` 
 ### Email, with Postmark
 
 1. In Postmark, create a server for the live site.
-2. Add the sending domain, and add the DNS records it shows you (DKIM and Return-Path). Wait until both are verified.
+2. Add the domain `leightonbuzzard.org`, and add the DNS records it shows you (DKIM and Return-Path). Wait until both are verified.
 3. Ask Postmark to approve the account. New accounts may not be able to email other people's addresses until that is done, so allow a few days.
 4. Tell them that organisers can email everyone signed up for an event, and ask whether that may use the transactional stream. If not, those messages need a broadcast stream, with an unsubscribe link, before they are used.
 5. Copy the server's API token for the settings below.
@@ -69,9 +69,9 @@ Cloud adds the database and queue settings. Add these, then redeploy:
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `cache` and `database`. The default does not work on Cloud |
 | `MAIL_MAILER` | `postmark` for production, `log` for staging |
 | `POSTMARK_API_KEY` | The Postmark server's API token. Production only |
-| `MAIL_FROM_ADDRESS` | An address on the domain verified in Postmark |
+| `MAIL_FROM_ADDRESS` | `repaircafe@leightonbuzzard.org` |
 | `MAIL_FROM_NAME` | `"${APP_NAME}"` |
-| `MAIL_CONTACT_ADDRESS` | Where contact form messages and email replies go |
+| `MAIL_CONTACT_ADDRESS` | `repaircafe@leightonbuzzard.org`. Shown on the contact page, and where its messages and email replies go |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | From Cloudflare |
 | `VITE_APP_NAME` | `"${APP_NAME}"` |
 

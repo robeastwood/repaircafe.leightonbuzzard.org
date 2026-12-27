@@ -132,6 +132,6 @@ return [
         'extensions' => [],
     ],
 
-    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'hello@example.com'),
+    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'repaircafe@leightonbuzzard.org'),
 
 ];

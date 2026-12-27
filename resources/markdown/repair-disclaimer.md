@@ -1,39 +1,58 @@
 # Repair Disclaimer
 
-By bringing my item for repair I understand and agree that:
+Important information about our repair services
 
-- I bring items for repair at my own risk.
+## Important Notice
 
-- All repairs are carried out by unpaid volunteers, and are free of charge. Neither the Repair Cafe organisers, nor the volunteer repairers can be held responsible if the item cannot be repaired, any repair is temporary, or if the item is damaged in the course of the attempted repair.
+Please read this disclaimer carefully before bringing items to our Repair Café. By using our services, you acknowledge and accept these terms.
 
-- Repairers may decide not to repair an item for safety or other reasons. Sometimes a professional repair service is required. If we can, we will suggest a local provider.
+## No Guarantee of Repair
 
-- Repairers may take an item apart and not reassemble it.
+While our volunteer repairers will make every effort to fix your items, we cannot guarantee that all repairs will be successful. Some items may be beyond repair or may require parts that are not available.
 
-- This may be the case if, for example, an item is dangerous or considered by the repairer to be broken beyond repair.
+## Volunteer Service
 
-- If batteries, leads, fuses, or other consumables are needed for a repair, I will have to provide them.
+All repairs are carried out by volunteers who donate their time and expertise. They are not professional repair businesses and do not provide warranties or guarantees for their work.
 
-- If the Repair Cafe has the necessary parts, consumables or components in stock, they may be purchased from the Repair Cafe.
+## Liability
 
-- I must stay with the Repairer while the work is being carried out.
+Repair Café Leighton Buzzard and its volunteers accept no liability for:
 
-- If you can work with the Repairer and pick up new skills, that would be even better.
+- Damage to items during repair attempts
+- Loss of data from electronic devices
+- Items that cannot be repaired
+- Any consequential losses arising from failed repairs
+- Personal injury or property damage resulting from the use of repaired items
 
-- I must take my item away with me when I leave.
+## Your Responsibility
 
-- The repair cafe is unable to collect or dispose of broken items.
+By bringing items to our Repair Café, you:
 
-- If I have more than one item, the additional item(s) will only be looked at if the Repairers have time.
+- Accept all risks associated with repair attempts
+- Confirm that you own the item or have permission to have it repaired
+- Acknowledge that data backup is your responsibility
+- Agree to test repaired items safely and at your own risk
+- Will not hold volunteers or the organization liable for any issues arising from repairs
 
-- You will rejoin the back of the queue for each new item.
+## Data Security
 
-- If I have children with me, I am responsible for their behaviour and safety.
+For electronic items, you must back up all important data before bringing them to the Repair Café. We cannot be held responsible for any data loss that may occur during the repair process.
 
-- The Repair Cafe will try to provide a safe area, but cannot supervise children.
+## Electrical Safety
 
-- Photographs and/or videos may be recorded at the Repair Cafe. These may be used for publicity purposes. If I do not wish my image to be used in this way, I will inform the Repair Cafe Organisers.
+While we follow safety procedures, you should have any repaired electrical items checked by a qualified electrician before use if you have any concerns. Test repaired items in a safe manner and discontinue use if any problems occur.
 
----
+## Items We Cannot Accept
 
-_17th March 2023 - Totally Leighton Buzzard_
+For safety and practical reasons, we cannot accept:
+
+- Items containing hazardous materials
+- Items that pose a safety risk
+- Items we believe may be stolen
+- Items prohibited by our policies
+
+## Our Commitment
+
+Despite these necessary disclaimers, our volunteers are experienced and dedicated to helping repair your items. We will always work carefully and do our best to achieve a successful repair while maintaining safety standards.
+
+By registering an item or attending our Repair Café, you acknowledge that you have read, understood, and agree to this disclaimer.
