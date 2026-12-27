@@ -34,6 +34,16 @@ By bringing items to our Repair Café, you:
 - Agree to test repaired items safely and at your own risk
 - Will not hold volunteers or the organization liable for any issues arising from repairs
 
+## At the Repair Café
+
+- You must stay with the Repairer while the work is being carried out. If you can work with the Repairer and pick up new skills, that would be even better.
+- You must take your item away with you when you leave. The Repair Café is unable to collect or dispose of broken items.
+- If you have children with you, you are responsible for their behaviour and safety. The Repair Café will try to provide a safe area, but cannot supervise children.
+
+## Photographs and Videos
+
+Photographs and/or videos may be recorded at the Repair Café. These may be used for publicity purposes. If you do not wish your image to be used in this way, please inform the Repair Café Organisers.
+
 ## Data Security
 
 For electronic items, you must back up all important data before bringing them to the Repair Café. We cannot be held responsible for any data loss that may occur during the repair process.
