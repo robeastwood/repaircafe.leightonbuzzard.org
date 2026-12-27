@@ -11,7 +11,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->middleware('throttle:email-changes')->name('profile.update');
-    Route::put('settings/reminders', [ProfileController::class, 'updateReminders'])->name('reminders.update');
+    Route::put('settings/emails', [ProfileController::class, 'updateEmailChoices'])->name('email-choices.update');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

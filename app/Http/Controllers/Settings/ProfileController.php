@@ -54,13 +54,16 @@ class ProfileController extends Controller
     }
 
     /**
-     * Turn event reminders on or off.
+     * Turn the emails people can do without on or off.
      */
-    public function updateReminders(Request $request): RedirectResponse
+    public function updateEmailChoices(Request $request): RedirectResponse
     {
-        $request->user()->forceFill(['wants_event_reminders' => $request->boolean('wants_event_reminders')])->save();
+        $request->user()->forceFill([
+            'wants_event_reminders' => $request->boolean('wants_event_reminders'),
+            'wants_repair_updates' => $request->boolean('wants_repair_updates'),
+        ])->save();
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Your choice is saved.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Your choices are saved.')]);
 
         return to_route('profile.edit');
     }

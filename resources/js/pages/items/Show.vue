@@ -240,8 +240,8 @@ const status = ref('');
                     <p id="note-help" class="text-sm text-muted-foreground">
                         {{
                             item.owner === undefined
-                                ? 'Anything our fixers should know. Everyone who helps at events can read this.'
-                                : 'What you found, what you did, any parts needed. The owner can read this.'
+                                ? 'Anything our fixers should know. Everyone who helps at events can read this, and we email it to your fixer if you have one.'
+                                : 'What you found, what you did, any parts needed. The owner can read this, and we email it to them about an hour later.'
                         }}
                     </p>
                     <InputError :message="errors.note" />

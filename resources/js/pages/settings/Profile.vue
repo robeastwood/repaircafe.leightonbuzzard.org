@@ -12,7 +12,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
-import { update as updateReminders } from '@/routes/reminders';
+import { update as updateEmailChoices } from '@/routes/email-choices';
 import { send } from '@/routes/verification';
 import type { User } from '@/types';
 
@@ -126,7 +126,7 @@ const email = ref(user.value.email);
     </div>
 
     <Form
-        v-bind="updateReminders.form()"
+        v-bind="updateEmailChoices.form()"
         :options="{ preserveScroll: true }"
         class="space-y-6"
         v-slot="{ processing }"
@@ -148,7 +148,20 @@ const email = ref(user.value.email);
                 >Remind me the day before an event</Label
             >
         </div>
-        <Button :disabled="processing">Save choice</Button>
+        <div class="flex items-start gap-3">
+            <Checkbox
+                id="wants_repair_updates"
+                name="wants_repair_updates"
+                value="1"
+                :default-value="user.wants_repair_updates"
+                class="-mt-0.5"
+            />
+            <Label for="wants_repair_updates" class="leading-normal"
+                >Tell me when there’s news about an item I own or am
+                fixing</Label
+            >
+        </div>
+        <Button :disabled="processing">Save choices</Button>
     </Form>
 
     <DeleteUser />

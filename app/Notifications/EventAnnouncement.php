@@ -5,7 +5,6 @@ namespace App\Notifications;
 use App\Models\EventMessage;
 use App\Models\User;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Support\HtmlString;
 
 class EventAnnouncement extends EmailNotification
 {
@@ -16,10 +15,7 @@ class EventAnnouncement extends EmailNotification
         $event = $this->message->event ?? throw new \LogicException('A message always belongs to an event.');
         $mail = $this->mail($user, $this->message->subject);
 
-        foreach (preg_split('/\R{2,}/', trim($this->message->body)) ?: [] as $paragraph) {
-            // Escaped, and wrapped in a tag so that Markdown leaves it alone.
-            $mail->line(new HtmlString('<p>'.nl2br(e($paragraph), false).'</p>'));
-        }
+        $this->quote($mail, $this->message->body);
 
         return $mail
             ->action(__('See the event'), route('events.show', $event))

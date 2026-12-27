@@ -5,6 +5,7 @@ export type User = {
     avatar?: string;
     email_verified_at: string | null;
     wants_event_reminders: boolean;
+    wants_repair_updates: boolean;
     two_factor_enabled?: boolean;
     created_at: string;
     updated_at: string;
