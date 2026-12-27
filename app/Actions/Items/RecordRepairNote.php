@@ -22,6 +22,7 @@ class RecordRepairNote
             $note = new Note(['note' => $text ?? '']);
             $note->status_orig = $item->status;
             $note->status_new = $status ?? $item->status;
+            $note->is_email_due = true;
             $note->user()->associate($author);
             $item->notes()->save($note);
 

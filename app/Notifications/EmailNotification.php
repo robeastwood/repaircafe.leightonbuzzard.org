@@ -71,6 +71,18 @@ abstract class EmailNotification extends Notification implements ShouldQueueAfte
     }
 
     /**
+     * Add something people have typed, word for word, keeping its paragraphs
+     * and line breaks.
+     */
+    protected function quote(MailMessage $mail, string $text): void
+    {
+        foreach (preg_split('/\R{2,}/', trim($text)) ?: [] as $paragraph) {
+            // Escaped, and wrapped in a tag so that Markdown leaves it alone.
+            $mail->line(new HtmlString('<p>'.nl2br(e($paragraph), false).'</p>'));
+        }
+    }
+
+    /**
      * A line that includes plain() text, already safe to use as it is.
      */
     protected function html(string $line): HtmlString

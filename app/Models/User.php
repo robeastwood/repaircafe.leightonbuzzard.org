@@ -24,6 +24,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string $email
  * @property CarbonImmutable|null $email_verified_at
  * @property bool $wants_event_reminders
+ * @property bool $wants_repair_updates
  * @property CarbonImmutable|null $invited_at
  * @property string $password
  * @property string|null $two_factor_secret
@@ -43,6 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     /** @var array<string, mixed> */
     protected $attributes = [
         'wants_event_reminders' => true,
+        'wants_repair_updates' => true,
     ];
 
     /**
@@ -119,6 +121,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return [
             'email_verified_at' => 'datetime',
             'wants_event_reminders' => 'boolean',
+            'wants_repair_updates' => 'boolean',
             'invited_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',

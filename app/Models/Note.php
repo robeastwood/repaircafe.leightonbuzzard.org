@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ItemStatus $status_orig
  * @property ItemStatus $status_new
  * @property string $note
+ * @property bool $is_email_due
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
@@ -52,6 +53,7 @@ class Note extends Model
         return [
             'status_orig' => ItemStatus::class,
             'status_new' => ItemStatus::class,
+            'is_email_due' => 'boolean',
         ];
     }
 }

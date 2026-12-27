@@ -22,7 +22,7 @@ Create an application from the GitHub repository, with two environments: `stagin
 | PHP | 8.6 |
 | Database | Laravel MySQL 8.4. Set backups to at least 7 days for production |
 | Queue | Add compute, then **Managed queue** |
-| Scheduler | On, for the App cluster. It sends the event reminders |
+| Scheduler | On, for the App cluster. It sends event reminders and repair updates |
 
 Build commands:
 

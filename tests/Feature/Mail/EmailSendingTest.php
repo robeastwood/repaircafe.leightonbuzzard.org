@@ -116,9 +116,9 @@ describe('reminders', function () {
     it('can be turned off and on in settings', function () {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->put(route('reminders.update'))->assertSessionHasNoErrors();
+        $this->actingAs($user)->put(route('email-choices.update'))->assertSessionHasNoErrors();
         expect($user->fresh()->wants_event_reminders)->toBeFalse();
-        $this->put(route('reminders.update'), ['wants_event_reminders' => '1']);
+        $this->put(route('email-choices.update'), ['wants_event_reminders' => '1']);
         expect($user->fresh()->wants_event_reminders)->toBeTrue();
     });
 });
