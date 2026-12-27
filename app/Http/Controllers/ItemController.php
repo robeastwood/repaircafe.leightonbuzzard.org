@@ -52,8 +52,8 @@ class ItemController extends Controller
         $item = $createItem->handle($request->user(), $request->itemAttributes(), $event);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => $event
-            ? __('Your item is added and booked in.')
-            : __('Your item is added.')]);
+            ? __('Added and booked in. Your item number is :id.', ['id' => $item->id])
+            : __('Added. Your item number is :id.', ['id' => $item->id])]);
 
         return to_route('items.show', $item);
     }

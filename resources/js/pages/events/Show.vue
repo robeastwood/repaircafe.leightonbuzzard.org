@@ -286,7 +286,7 @@ const optionLabels: Record<Attendance, string> = {
                                 :key="item.id"
                                 :value="String(item.id)"
                             >
-                                {{ item.description }}
+                                {{ item.id }}: {{ item.description }}
                             </option>
                         </SelectInput>
                         <InputError :message="errors.event_id" />

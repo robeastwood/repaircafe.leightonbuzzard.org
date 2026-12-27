@@ -36,7 +36,7 @@ const filters = useFilters(index.url(), props.filters);
                     v-model="filters.search"
                     type="search"
                     class="h-10"
-                    placeholder="Number, words or owner"
+                    placeholder="Item number, words or owner"
                 />
             </div>
             <div class="grid gap-2">

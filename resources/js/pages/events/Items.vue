@@ -2,6 +2,7 @@
 import { Head, Link, usePoll } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import EmptyState from '@/components/EmptyState.vue';
+import ItemNumber from '@/components/ItemNumber.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import RepairerControl from '@/components/RepairerControl.vue';
 import SelectInput from '@/components/SelectInput.vue';
@@ -88,7 +89,7 @@ const otherRepairers = computed(() => {
                     v-model="search"
                     type="search"
                     class="h-10"
-                    placeholder="Number, item or name"
+                    placeholder="Item number, words or name"
                 />
             </div>
             <div class="col-span-2 grid gap-2 md:col-span-1">
@@ -141,18 +142,19 @@ const otherRepairers = computed(() => {
                     :key="item.id"
                     class="grid gap-3 rounded-xl border bg-card p-4"
                 >
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="min-w-0">
+                    <div class="flex items-start gap-4">
+                        <ItemNumber :id="item.id" />
+                        <div class="grid min-w-0 justify-items-start gap-1">
                             <Link
                                 :href="showItem(item.id)"
                                 class="inline-block min-h-6 font-semibold break-words underline underline-offset-4"
                                 >{{ item.description }}</Link
                             >
                             <p class="text-sm text-muted-foreground">
-                                Item {{ item.id }}, {{ item.category }}
+                                {{ item.category }}
                             </p>
+                            <StatusBadge :status="item.status" />
                         </div>
-                        <StatusBadge :status="item.status" />
                     </div>
                     <p class="line-clamp-3 max-w-prose text-sm break-words">
                         {{ item.issue }}

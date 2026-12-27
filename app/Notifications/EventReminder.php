@@ -43,8 +43,8 @@ class EventReminder extends EmailNotification
         }
 
         if ($items->isNotEmpty()) {
-            $mail->line(__('You have booked in:'))
-                ->lines($items->map(fn (Item $item) => $this->html(__('Item :id, :item', ['id' => $item->id, 'item' => $this->plain($item->description)]))));
+            $mail->line(__('You have booked in these. Give the item number when you arrive.'))
+                ->lines($items->map(fn (Item $item) => $this->html(__('**Item :id**: :item', ['id' => $item->id, 'item' => $this->plain($item->description)]))));
         }
 
         return $mail

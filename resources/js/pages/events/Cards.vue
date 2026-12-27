@@ -99,7 +99,7 @@ const print = () => window.print();
 }
 
 .card h2 {
-    font-size: 20pt;
+    font-size: 40pt;
     font-weight: 600;
     line-height: 1;
 }

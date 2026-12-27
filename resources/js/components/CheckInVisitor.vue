@@ -3,6 +3,7 @@ import { Link, router } from '@inertiajs/vue3';
 import { CircleCheck, Plus, Printer } from '@lucide/vue';
 import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
+import ItemNumber from '@/components/ItemNumber.vue';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -94,18 +95,21 @@ const undo = (item: CheckInItem) =>
                 :key="item.id"
                 class="flex flex-wrap items-center justify-between gap-3 py-3"
             >
-                <div class="min-w-0 flex-1 basis-40">
-                    <Link
-                        :href="showItem(item.id)"
-                        class="font-medium break-words underline underline-offset-4"
-                        >{{ item.description }}</Link
-                    >
-                    <p class="text-sm text-muted-foreground">
-                        Item {{ item.id }}, {{ item.category
-                        }}<template v-if="!item.is_booked"
-                            >. Not booked in</template
+                <div class="flex min-w-0 flex-1 basis-56 items-start gap-3">
+                    <ItemNumber :id="item.id" />
+                    <div class="min-w-0">
+                        <Link
+                            :href="showItem(item.id)"
+                            class="font-medium break-words underline underline-offset-4"
+                            >{{ item.description }}</Link
                         >
-                    </p>
+                        <p class="text-sm text-muted-foreground">
+                            {{ item.category
+                            }}<template v-if="!item.is_booked"
+                                >. Not booked in</template
+                            >
+                        </p>
+                    </div>
                 </div>
                 <div
                     v-if="item.checked_in_at"

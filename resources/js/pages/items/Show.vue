@@ -5,7 +5,7 @@ import ConfirmButton from '@/components/ConfirmButton.vue';
 import DisclaimerField from '@/components/DisclaimerField.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import InputError from '@/components/InputError.vue';
-import PageHeader from '@/components/PageHeader.vue';
+import ItemNumber from '@/components/ItemNumber.vue';
 import RepairerControl from '@/components/RepairerControl.vue';
 import SelectInput from '@/components/SelectInput.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
@@ -47,16 +47,25 @@ const status = ref('');
 </script>
 
 <template>
-    <Head :title="item.description" />
+    <Head :title="`Item ${item.id}: ${item.description}`" />
 
     <div class="mx-auto grid w-full max-w-4xl gap-10 p-4 md:p-6">
         <div class="grid gap-4">
-            <PageHeader
-                :title="item.description"
-                :description="`Item ${item.id}`"
-            >
-                <StatusBadge :status="item.status" />
-            </PageHeader>
+            <header class="flex items-start gap-4">
+                <ItemNumber :id="item.id" size="large" />
+                <div class="grid min-w-0 justify-items-start gap-2">
+                    <h1
+                        class="text-2xl font-semibold tracking-tight text-balance break-words"
+                    >
+                        {{ item.description }}
+                    </h1>
+                    <StatusBadge :status="item.status" />
+                </div>
+            </header>
+            <p v-if="item.owner === undefined" class="text-muted-foreground">
+                Give this number when you bring your item in. We use it to keep
+                track of the repair.
+            </p>
             <dl class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <dt class="text-sm text-muted-foreground">Type</dt>

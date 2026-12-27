@@ -89,13 +89,13 @@ const arrived = computed(
 
         <div class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <div class="grid gap-2">
-                <Label for="search">Find a visitor</Label>
+                <Label for="search">Find an item or visitor</Label>
                 <Input
                     id="search"
                     v-model="search"
                     type="search"
                     class="h-11"
-                    placeholder="Name, email or item number"
+                    placeholder="Item number, name or email"
                     autocomplete="off"
                 />
             </div>

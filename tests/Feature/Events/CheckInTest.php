@@ -96,6 +96,14 @@ describe('finding visitors', function () {
             ->assertInertia(fn (Assert $page) => $page->has('visitors', 1)->where('visitors.0.id', $item->user_id));
     });
 
+    it('puts the item that was asked for first', function () {
+        $person = User::factory()->create();
+        [$first, $second, $third] = Item::factory()->for($person)->count(3)->create();
+
+        $this->actingAs($this->volunteer)->get(route('events.check-in.index', [$this->event, 'search' => $second->id]))
+            ->assertInertia(fn (Assert $page) => $page->where('visitors.0.items', fn ($items) => $items->pluck('id')->all() === [$second->id, $first->id, $third->id]));
+    });
+
     it('finds people with nothing registered, and leaves out items already dealt with', function () {
         $person = User::factory()->create(['name' => 'Fiona Finished']);
         $fixed = Item::factory()->for($person)->status(ItemStatus::Fixed)->create();

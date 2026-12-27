@@ -80,6 +80,15 @@ it('says when and where, in UK time', function (Closure $notification) {
     }],
 ]);
 
+it('gives the item number', function () {
+    $this->event->book($this->item);
+
+    expect(sendAndRead($this->user, new ItemBooked($this->item, $this->event)))
+        ->subject->toBe("Item {$this->item->id} is booked in for Saturday 25 July 2026")
+        ->html->toMatch("/Your item number is <strong[^>]*>{$this->item->id}<\\/strong>/")
+        ->and(sendAndRead($this->user, new EventReminder($this->event))['html'])->toMatch("/<strong[^>]*>Item {$this->item->id}<\\/strong>/");
+});
+
 it('tells the team what they are down for', function (Attendance $attendance, string $expected) {
     $this->event->attendees()->attach($this->user, ['attendance' => $attendance]);
     $this->event->items()->attach(Item::factory()->count(2)->create());

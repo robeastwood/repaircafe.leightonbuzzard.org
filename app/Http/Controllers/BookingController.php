@@ -21,7 +21,7 @@ class BookingController extends Controller
 
         $bookItem->handle($item, Event::query()->findOrFail($request->integer('event_id')));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Your item is booked in.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Item :id is booked in.', ['id' => $item->id])]);
 
         return back();
     }

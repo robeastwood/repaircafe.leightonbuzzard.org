@@ -2,6 +2,7 @@
 import { Head, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import EmptyState from '@/components/EmptyState.vue';
+import ItemNumber from '@/components/ItemNumber.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import { longDate, shortDate } from '@/lib/dates';
@@ -91,13 +92,13 @@ const bringBack = (url: string) =>
                     :key="item.id"
                     class="flex flex-wrap items-center justify-between gap-3 p-4"
                 >
-                    <div class="min-w-0 flex-1 basis-56">
+                    <ItemNumber :id="item.id" />
+                    <div class="min-w-0 flex-1 basis-40">
                         <h3 class="font-medium break-words">
                             {{ item.description }}
                         </h3>
                         <p class="text-sm text-muted-foreground">
-                            Item {{ item.id }},
-                            {{ item.owner ?? 'owner not known' }}. Removed
+                            {{ item.owner ?? 'Owner not known' }}. Removed
                             {{ shortDate(item.deleted_at) }}
                         </p>
                     </div>

@@ -89,7 +89,12 @@ class CheckInController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'items' => $user->items->map($this->describe(...))->all(),
+                // The one they asked for comes first.
+                'items' => $user->items
+                    ->sortByDesc(fn (Item $item) => $item->id === $this->itemNumber($search))
+                    ->map($this->describe(...))
+                    ->values()
+                    ->all(),
             ])
             ->values()
             ->all();

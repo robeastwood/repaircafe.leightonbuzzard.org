@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { CalendarDays } from '@lucide/vue';
 import { computed } from 'vue';
+import ItemNumber from '@/components/ItemNumber.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { shortDate } from '@/lib/dates';
 import { show } from '@/routes/items';
@@ -19,26 +20,25 @@ const nextEvent = computed(
 <template>
     <Link
         :href="show(item.id)"
-        class="grid gap-2 rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        class="flex items-start gap-4 rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
     >
-        <span class="flex items-start justify-between gap-3">
-            <span class="min-w-0">
-                <span class="block font-semibold break-words">{{
-                    item.description
-                }}</span>
-                <span class="text-sm text-muted-foreground">
-                    Item {{ item.id }}, {{ item.category.name
-                    }}{{ item.owner ? `, ${item.owner}` : '' }}
-                </span>
+        <ItemNumber :id="item.id" />
+        <span class="grid min-w-0 flex-1 justify-items-start gap-1.5">
+            <span class="font-semibold break-words">{{
+                item.description
+            }}</span>
+            <span class="text-sm text-muted-foreground">
+                {{ item.category.name
+                }}{{ item.owner ? `, ${item.owner}` : '' }}
+            </span>
+            <span
+                v-if="nextEvent"
+                class="flex items-center gap-1.5 text-sm text-muted-foreground"
+            >
+                <CalendarDays class="size-4" aria-hidden="true" />
+                Booked in for {{ shortDate(nextEvent.starts_at) }}
             </span>
             <StatusBadge :status="item.status" />
-        </span>
-        <span
-            v-if="nextEvent"
-            class="flex items-center gap-1.5 text-sm text-muted-foreground"
-        >
-            <CalendarDays class="size-4" aria-hidden="true" />
-            Booked in for {{ shortDate(nextEvent.starts_at) }}
         </span>
     </Link>
 </template>
