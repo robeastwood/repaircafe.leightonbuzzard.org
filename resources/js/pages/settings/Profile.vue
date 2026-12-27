@@ -7,9 +7,11 @@ import DeleteUser from '@/components/DeleteUser.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
+import { update as updateReminders } from '@/routes/reminders';
 import { send } from '@/routes/verification';
 import type { User } from '@/types';
 
@@ -101,6 +103,32 @@ const user = computed(() => page.props.auth.user as User);
             </div>
         </Form>
     </div>
+
+    <Form
+        v-bind="updateReminders.form()"
+        :options="{ preserveScroll: true }"
+        class="space-y-6"
+        v-slot="{ processing }"
+    >
+        <Heading
+            variant="small"
+            title="Emails"
+            description="We always email you about bookings, and about changes to events you’re coming to"
+        />
+        <div class="flex items-start gap-3">
+            <Checkbox
+                id="wants_event_reminders"
+                name="wants_event_reminders"
+                value="1"
+                :default-value="user.wants_event_reminders"
+                class="size-5"
+            />
+            <Label for="wants_event_reminders" class="leading-normal"
+                >Remind me the day before an event</Label
+            >
+        </div>
+        <Button :disabled="processing">Save choice</Button>
+    </Form>
 
     <DeleteUser />
 </template>

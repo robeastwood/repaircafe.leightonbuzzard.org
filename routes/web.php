@@ -3,11 +3,13 @@
 use App\Enums\PolicyPage;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CheckInController;
+use App\Http\Controllers\ClaimAccountController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventCardsController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventItemController;
+use App\Http\Controllers\EventMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemNoteController;
@@ -30,6 +32,11 @@ Route::get('{policy}', [PolicyController::class, 'show'])
 Route::get('contact', [ContactController::class, 'create'])->name('contact.create');
 Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
 
+Route::middleware('signed')->group(function () {
+    Route::get('welcome/{user}/{hash}', [ClaimAccountController::class, 'show'])->name('account.claim');
+    Route::post('welcome/{user}/{hash}', [ClaimAccountController::class, 'store'])->middleware('throttle:10,1')->name('account.claim.store');
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
@@ -50,6 +57,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('events/{event}/walk-in', [WalkInController::class, 'store'])->name('events.walk-in.store');
     Route::get('events/{event}/items', EventItemController::class)->name('events.items.index');
     Route::put('events/{event}/items/{item}/repairer', RepairerController::class)->name('events.items.repairer');
+    Route::get('events/{event}/messages', [EventMessageController::class, 'index'])->name('events.messages.index');
+    Route::post('events/{event}/messages', [EventMessageController::class, 'store'])->middleware('throttle:10,60')->name('events.messages.store');
     Route::get('events/{event}/cards', EventCardsController::class)->name('events.cards');
 });
 

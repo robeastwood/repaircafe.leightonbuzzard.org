@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { plural, shortDate } from '@/lib/dates';
 import { index as admin } from '@/routes/admin';
-import { destroy, index, update } from '@/routes/admin/users';
+import { destroy, index, invite, update } from '@/routes/admin/users';
 
 defineOptions({
     layout: {
@@ -57,10 +57,26 @@ defineProps<{
                     >Skills: {{ person.skills.join(', ') }}.</template
                 >
             </p>
-            <p v-if="!person.is_verified" class="rounded-xl bg-muted p-4">
-                They haven’t confirmed their email address yet, so they can’t
-                use their account.
-            </p>
+            <div
+                v-if="!person.is_verified"
+                class="grid gap-3 rounded-xl bg-muted p-4"
+            >
+                <p>
+                    They haven’t confirmed their email address yet, so they
+                    can’t use their account and we don’t email them about
+                    events.
+                </p>
+                <Form
+                    v-if="can.update"
+                    v-bind="invite.form(person.id)"
+                    :options="{ preserveScroll: true }"
+                    v-slot="{ processing }"
+                >
+                    <Button variant="outline" :disabled="processing"
+                        >Email them an invitation</Button
+                    >
+                </Form>
+            </div>
             <p v-if="!can.update" class="rounded-xl bg-muted p-4">
                 This person can do things that you can’t, so you can’t change
                 their account.

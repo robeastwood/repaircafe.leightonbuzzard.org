@@ -17,6 +17,8 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
     Route::resource('users', UserController::class)->only(['index', 'edit', 'update', 'destroy']);
 
+    Route::post('users/{user}/invitation', [UserController::class, 'invite'])->middleware('throttle:20,1')->name('users.invite');
+
     Route::get('applications', [ApplicationController::class, 'index'])->name('applications.index');
     Route::post('applications/review', [ApplicationController::class, 'review'])->name('applications.review');
 

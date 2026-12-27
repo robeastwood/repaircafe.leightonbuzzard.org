@@ -4,6 +4,7 @@ namespace App\Actions\Bookings;
 
 use App\Models\Event;
 use App\Models\Item;
+use App\Notifications\ItemBooked;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -22,6 +23,10 @@ class BookItem
             throw ValidationException::withMessages(['disclaimer' => __('Please read and accept the repair disclaimer first.')]);
         }
 
-        DB::transaction(fn () => $event->book($item));
+        DB::transaction(function () use ($item, $event) {
+            if ($event->book($item)->wasRecentlyCreated) {
+                $item->user?->notify(new ItemBooked($item, $event));
+            }
+        });
     }
 }

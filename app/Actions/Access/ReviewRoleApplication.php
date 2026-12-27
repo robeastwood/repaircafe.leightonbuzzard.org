@@ -5,6 +5,7 @@ namespace App\Actions\Access;
 use App\Enums\ApplicationStatus;
 use App\Models\RoleApplication;
 use App\Models\User;
+use App\Notifications\ApplicationReviewed;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -47,6 +48,8 @@ class ReviewRoleApplication
             $locked->reviewer()->associate($reviewer);
             $locked->reviewed_at = now();
             $locked->save();
+
+            $locked->user->notify(new ApplicationReviewed($locked->withoutRelations()));
         });
 
         $application->refresh();

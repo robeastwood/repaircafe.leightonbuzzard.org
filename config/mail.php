@@ -124,6 +124,13 @@ return [
     |
     */
 
+    'markdown' => [
+        // resources/views/vendor/mail/html/themes/repaircafe.css
+        'theme' => 'repaircafe',
+        'paths' => [resource_path('views/vendor/mail')],
+        'extensions' => [],
+    ],
+
     'contact_address' => env('MAIL_CONTACT_ADDRESS', 'hello@example.com'),
 
 ];

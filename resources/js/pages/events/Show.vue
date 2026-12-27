@@ -3,6 +3,7 @@ import { Form, Head, Link, router } from '@inertiajs/vue3';
 import {
     ClipboardCheck,
     Clock,
+    Mail,
     MapPin,
     Plus,
     Printer,
@@ -26,6 +27,7 @@ import { login, register } from '@/routes';
 import { cards, destroy, edit } from '@/routes/events';
 import { index as checkIn } from '@/routes/events/check-in';
 import { index as repairs } from '@/routes/events/items';
+import { index as messages } from '@/routes/events/messages';
 import { create as addItem } from '@/routes/items';
 import { store as storeBooking } from '@/routes/items/bookings';
 import { edit as volunteering } from '@/routes/volunteering';
@@ -42,6 +44,7 @@ const props = defineProps<{
         checkIn: boolean;
         viewItems: boolean;
         printCards: boolean;
+        email: boolean;
         update: boolean;
         delete: boolean;
     };
@@ -155,6 +158,11 @@ const optionLabels: Record<Attendance, string> = {
                         ><Printer aria-hidden="true" /> Item cards</Link
                     >
                 </Button>
+                <Button v-if="can.email" size="lg" variant="outline" as-child>
+                    <Link :href="messages(event.id)"
+                        ><Mail aria-hidden="true" /> Email people</Link
+                    >
+                </Button>
                 <Button v-if="can.update" size="lg" variant="outline" as-child>
                     <Link :href="edit(event.id)">Edit</Link>
                 </Button>
@@ -162,7 +170,7 @@ const optionLabels: Record<Attendance, string> = {
                     v-if="can.delete"
                     :url="destroy.url(event.id)"
                     title="Cancel this event?"
-                    description="It comes off the website, along with its bookings. People who were coming aren’t told automatically."
+                    description="It comes off the website, along with its bookings. We email the people who were coming."
                     confirm-label="Cancel event"
                 >
                     <Button size="lg" variant="ghost">Cancel event</Button>

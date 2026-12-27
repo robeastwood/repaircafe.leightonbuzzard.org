@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $venue_id
  * @property CarbonImmutable $starts_at
  * @property CarbonImmutable $ends_at
+ * @property CarbonImmutable|null $reminders_sent_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -52,6 +53,14 @@ class Event extends Model
     public function rsvps(): HasMany
     {
         return $this->hasMany(Rsvp::class);
+    }
+
+    /**
+     * @return HasMany<EventMessage, $this>
+     */
+    public function messages(): HasMany
+    {
+        return $this->hasMany(EventMessage::class);
     }
 
     /**
@@ -169,6 +178,7 @@ class Event extends Model
         return [
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
+            'reminders_sent_at' => 'datetime',
         ];
     }
 }

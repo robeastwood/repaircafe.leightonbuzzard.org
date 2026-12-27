@@ -144,5 +144,5 @@ it('shows the tools for running an event only to people who may use them', funct
     'guest' => [null, []],
     'fixer' => ['Fixer', ['viewItems']],
     'volunteer' => ['Volunteer', ['checkIn', 'viewItems', 'printCards']],
-    'admin' => ['Admin', ['checkIn', 'viewItems', 'printCards', 'update', 'delete']],
+    'admin' => ['Admin', ['checkIn', 'viewItems', 'printCards', 'email', 'update', 'delete']],
 ]);

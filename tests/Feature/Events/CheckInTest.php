@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\Item;
 use App\Models\Rsvp;
 use App\Models\User;
+use App\Notifications\AccountInvitation;
 use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -181,7 +182,7 @@ describe('checking in', function () {
 });
 
 describe('walk-ins', function () {
-    it('creates an unverified account, the item and the check-in in one go, without emailing anyone', function () {
+    it('creates an unverified account, the item and the check-in in one go, and sends an invitation', function () {
         Notification::fake();
 
         $response = $this->actingAs($this->volunteer)
@@ -194,17 +195,19 @@ describe('walk-ins', function () {
             ->and($item)->visitor_name->toBeNull()->disclaimer_accepted_at->not->toBeNull()
             ->and(Booking::query()->sole()->checked_in_at)->not->toBeNull()
             ->and(Rsvp::query()->sole()->user_id)->toBe($item->user_id);
-        Notification::assertNothingSent();
+        Notification::assertSentToTimes($item->user, AccountInvitation::class, 1);
     });
 
     it('adds the item to an existing account without changing that account', function () {
         $existing = User::factory()->create(['name' => 'Wanda W', 'email' => 'wanda@example.com']);
         $password = $existing->password;
+        Notification::fake();
 
         $this->actingAs($this->volunteer)->post(route('events.walk-in.store', $this->event), walkInDetails());
 
         expect(Item::query()->sole()->user_id)->toBe($existing->id)
             ->and($existing->refresh())->name->toBe('Wanda W')->password->toBe($password);
+        Notification::assertNothingSent();
     });
 
     it('keeps just a name for someone without an email address', function () {

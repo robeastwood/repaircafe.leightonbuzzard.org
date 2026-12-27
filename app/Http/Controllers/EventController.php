@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Events\CancelEvent;
+use App\Actions\Events\UpdateEvent;
 use App\Enums\Attendance;
 use App\Http\Requests\Events\SaveEventRequest;
 use App\Http\Resources\EventResource;
@@ -71,23 +73,24 @@ class EventController extends Controller
                 'end_time' => $event->ends_at->format('H:i'),
             ],
             'venues' => $this->venues($event),
+            'peopleToTell' => $event->hasFinished() ? 0 : $event->attendees()->whereNotNull('email_verified_at')->count(),
         ]);
     }
 
-    public function update(SaveEventRequest $request, Event $event): RedirectResponse
+    public function update(SaveEventRequest $request, Event $event, UpdateEvent $updateEvent): RedirectResponse
     {
-        $event->update($request->eventAttributes());
+        $updateEvent->handle($event, $request->eventAttributes(), $request->boolean('tell_people'));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Your changes are saved.')]);
 
         return to_route('events.show', $event);
     }
 
-    public function destroy(Event $event): RedirectResponse
+    public function destroy(Event $event, CancelEvent $cancelEvent): RedirectResponse
     {
         Gate::authorize('delete', $event);
 
-        $event->delete();
+        $cancelEvent->handle($event);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('The event is cancelled.')]);
 
@@ -118,6 +121,7 @@ class EventController extends Controller
                 'checkIn' => $user?->can('checkIn', $event) ?? false,
                 'viewItems' => $user?->can('viewAny', Item::class) ?? false,
                 'printCards' => $user?->can('printCards', $event) ?? false,
+                'email' => $user?->can('email', $event) ?? false,
                 'update' => $user?->can('update', $event) ?? false,
                 'delete' => $user?->can('delete', $event) ?? false,
             ],

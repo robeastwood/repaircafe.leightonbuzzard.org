@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
+use App\Notifications\AccountInvitation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -83,6 +84,8 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user, ChangeUserRoles $changeUserRoles): RedirectResponse
     {
+        $wasVerified = $user->hasVerifiedEmail();
+
         $emailChanged = DB::transaction(function () use ($request, $user, $changeUserRoles) {
             $changeUserRoles->handle(
                 $request->user(),
@@ -103,12 +106,28 @@ class UserController extends Controller
         });
 
         if ($emailChanged) {
-            $user->sendEmailVerificationNotification();
+            // Someone who has never got in needs a password as well as a link.
+            $wasVerified ? $user->sendEmailVerificationNotification() : $user->notify(new AccountInvitation);
         }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Your changes are saved.')]);
 
         return to_route('admin.users.edit', $user);
+    }
+
+    /**
+     * Send the link for choosing a password again.
+     */
+    public function invite(User $user): RedirectResponse
+    {
+        Gate::authorize('update', $user);
+        abort_if($user->hasVerifiedEmail(), 404);
+
+        $user->notify(new AccountInvitation);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('The invitation is on its way.')]);
+
+        return back();
     }
 
     public function destroy(User $user): RedirectResponse

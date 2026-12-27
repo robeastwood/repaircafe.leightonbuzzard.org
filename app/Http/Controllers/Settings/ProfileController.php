@@ -44,6 +44,18 @@ class ProfileController extends Controller
     }
 
     /**
+     * Turn event reminders on or off.
+     */
+    public function updateReminders(Request $request): RedirectResponse
+    {
+        $request->user()->forceFill(['wants_event_reminders' => $request->boolean('wants_event_reminders')])->save();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Your choice is saved.')]);
+
+        return to_route('profile.edit');
+    }
+
+    /**
      * Delete the user's profile.
      */
     public function destroy(ProfileDeleteRequest $request): RedirectResponse
