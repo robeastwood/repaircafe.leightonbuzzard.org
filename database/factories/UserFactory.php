@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\Permission;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -56,5 +58,35 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
         ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->withRole(Role::ADMIN);
+    }
+
+    public function fixer(): static
+    {
+        return $this->withRole(Role::FIXER);
+    }
+
+    public function volunteer(): static
+    {
+        return $this->withRole(Role::VOLUNTEER);
+    }
+
+    public function withRole(string $role): static
+    {
+        return $this->afterCreating(fn (User $user) => $user->assignRole($role));
+    }
+
+    /**
+     * Give a role holding exactly these permissions.
+     */
+    public function withPermissions(Permission ...$permissions): static
+    {
+        return $this->afterCreating(function (User $user) use ($permissions) {
+            $user->assignRole(Role::factory()->create()->syncPermissions($permissions));
+        });
     }
 }
