@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum PowerSource: string
 {
+    use HasOptions;
+
     case None = 'no';
     case Mains = 'mains';
     case Batteries = 'batteries';

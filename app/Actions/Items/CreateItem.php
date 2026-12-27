@@ -13,15 +13,17 @@ class CreateItem
     public function __construct(private BookItem $bookItem) {}
 
     /**
-     * Add an item whose owner has accepted the repair disclaimer.
+     * Add an item whose owner has accepted the repair disclaimer. Visitors
+     * without an account leave just a name.
      *
      * @param  array<string, mixed>  $attributes
      */
-    public function handle(User $owner, array $attributes, ?Event $event = null): Item
+    public function handle(?User $owner, array $attributes, ?Event $event = null, ?string $visitorName = null): Item
     {
-        return DB::transaction(function () use ($owner, $attributes, $event) {
+        return DB::transaction(function () use ($owner, $attributes, $event, $visitorName) {
             $item = new Item($attributes);
             $item->user()->associate($owner);
+            $item->visitor_name = $visitorName;
             $item->disclaimer_accepted_at = now();
             $item->save();
 

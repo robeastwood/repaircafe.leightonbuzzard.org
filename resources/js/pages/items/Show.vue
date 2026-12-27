@@ -6,10 +6,12 @@ import DisclaimerField from '@/components/DisclaimerField.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import InputError from '@/components/InputError.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import RepairerControl from '@/components/RepairerControl.vue';
 import SelectInput from '@/components/SelectInput.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { longDate, shortDate, time } from '@/lib/dates';
 import { show as showEvent } from '@/routes/events';
 import { destroy, edit } from '@/routes/items';
@@ -17,7 +19,8 @@ import {
     destroy as cancelBooking,
     store as storeBooking,
 } from '@/routes/items/bookings';
-import type { EventSummary, Item } from '@/types';
+import { store as storeNote } from '@/routes/items/notes';
+import type { EventSummary, Item, Option } from '@/types';
 
 defineProps<{
     item: Item;
@@ -29,10 +32,18 @@ defineProps<{
         new_status: string | null;
     }[];
     bookableEvents: EventSummary[];
-    can: { update: boolean; delete: boolean };
+    can: {
+        update: boolean;
+        delete: boolean;
+        addNote: boolean;
+        updateStatus: boolean;
+        take: boolean;
+    };
+    statuses: Option[];
 }>();
 
 const eventId = ref('');
+const status = ref('');
 </script>
 
 <template>
@@ -54,6 +65,10 @@ const eventId = ref('');
                 <div>
                     <dt class="text-sm text-muted-foreground">Power</dt>
                     <dd>{{ item.powered.label }}</dd>
+                </div>
+                <div v-if="item.owner !== undefined">
+                    <dt class="text-sm text-muted-foreground">Owner</dt>
+                    <dd>{{ item.owner ?? 'Not known' }}</dd>
                 </div>
                 <div class="sm:col-span-2">
                     <dt class="text-sm text-muted-foreground">
@@ -108,6 +123,14 @@ const eventId = ref('');
                                 Outcome: {{ booking.outcome }}.</template
                             >
                         </p>
+                        <RepairerControl
+                            v-if="booking.repairer || can.take"
+                            class="mt-2"
+                            :event-id="booking.event.id"
+                            :item-id="item.id"
+                            :repairer="booking.repairer"
+                            :can-take="can.take && !booking.event.has_finished"
+                        />
                     </div>
                     <ConfirmButton
                         v-if="booking.can_cancel && can.update"
@@ -167,23 +190,77 @@ const eventId = ref('');
             </Form>
         </section>
 
-        <section v-if="notes.length" class="grid gap-4">
+        <section v-if="notes.length || can.addNote" class="grid gap-4">
             <h2 class="text-lg font-semibold">Repair history</h2>
-            <ol class="grid gap-4">
+            <Form
+                v-if="can.addNote"
+                v-bind="storeNote.form(item.id)"
+                :options="{ preserveScroll: true }"
+                reset-on-success
+                class="grid gap-4 rounded-xl border p-4"
+                v-slot="{ errors, processing }"
+                @success="status = ''"
+            >
+                <div v-if="can.updateStatus" class="grid gap-2">
+                    <Label for="status">Status</Label>
+                    <SelectInput id="status" v-model="status" name="status">
+                        <option value="">
+                            No change ({{ item.status.label }})
+                        </option>
+                        <option
+                            v-for="option in statuses.filter(
+                                ({ value }) => value !== item.status.value,
+                            )"
+                            :key="option.value"
+                            :value="option.value"
+                        >
+                            {{ option.label }}
+                        </option>
+                    </SelectInput>
+                    <InputError :message="errors.status" />
+                </div>
+                <div class="grid gap-2">
+                    <Label for="note">Note</Label>
+                    <Textarea
+                        id="note"
+                        name="note"
+                        maxlength="5000"
+                        aria-describedby="note-help"
+                        :aria-invalid="!!errors.note"
+                    />
+                    <p id="note-help" class="text-sm text-muted-foreground">
+                        {{
+                            item.owner === undefined
+                                ? 'Anything our fixers should know. Everyone who helps at events can read this.'
+                                : 'What you found, what you did, any parts needed. The owner can read this.'
+                        }}
+                    </p>
+                    <InputError :message="errors.note" />
+                </div>
+                <Button class="justify-self-start" :disabled="processing"
+                    >Save</Button
+                >
+            </Form>
+            <ol v-if="notes.length" class="grid gap-4">
                 <li
                     v-for="note in notes"
                     :key="note.id"
                     class="rounded-xl border p-4"
                 >
-                    <p class="max-w-prose break-words whitespace-pre-line">
+                    <p
+                        v-if="note.note"
+                        class="mb-2 max-w-prose break-words whitespace-pre-line"
+                    >
                         {{ note.note }}
                     </p>
-                    <p class="mt-2 text-sm text-muted-foreground">
+                    <p class="text-sm text-muted-foreground">
                         {{ note.author ?? 'A former volunteer' }},
-                        {{ shortDate(note.created_at) }}
-                        <template v-if="note.new_status"
-                            >. Marked as {{ note.new_status }}</template
-                        >
+                        {{ shortDate(note.created_at)
+                        }}{{
+                            note.new_status
+                                ? `. Marked as ${note.new_status}`
+                                : ''
+                        }}
                     </p>
                 </li>
             </ol>

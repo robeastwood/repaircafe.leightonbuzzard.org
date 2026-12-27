@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property int $id
  * @property int|null $user_id
+ * @property string|null $visitor_name
  * @property int $category_id
  * @property ItemStatus $status
  * @property PowerSource $powered
@@ -112,6 +113,14 @@ class Item extends Model
     public function isOwnedBy(User $user): bool
     {
         return $this->user_id === $user->id;
+    }
+
+    /**
+     * Who brought it, if known. For people who help at events only.
+     */
+    public function ownerName(): ?string
+    {
+        return $this->user->name ?? $this->visitor_name;
     }
 
     public function hasBeenCheckedIn(): bool

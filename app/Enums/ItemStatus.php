@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum ItemStatus: string
 {
+    use HasOptions;
+
     case Broken = 'broken';
     case Assessed = 'assessed';
     case Fixed = 'fixed';

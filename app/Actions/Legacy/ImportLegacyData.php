@@ -7,6 +7,7 @@ use App\Enums\ApplicationStatus;
 use App\Enums\Attendance;
 use App\Enums\ItemStatus;
 use App\Enums\PowerSource;
+use App\Models\Booking;
 use App\Models\Role;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -31,9 +32,6 @@ class ImportLegacyData
         'role_applications', 'notes', 'event_item', 'event_user', 'skill_user',
         'items', 'events', 'venues', 'categories', 'skills', 'users',
     ];
-
-    /** Notes written this many days after an event still describe that event. */
-    private const int LATE_NOTE_DAYS = 3;
 
     private ImportReport $report;
 
@@ -393,7 +391,7 @@ class ImportLegacyData
     private function outcome(Collection $notes, string $startsAt, ?string $nextEvent): ?string
     {
         $day = CarbonImmutable::parse($startsAt)->startOfDay();
-        $cutOff = $day->addDays(self::LATE_NOTE_DAYS + 1);
+        $cutOff = $day->addDays(Booking::LATE_NOTE_DAYS + 1);
 
         if ($nextEvent !== null) {
             $cutOff = $cutOff->min(CarbonImmutable::parse($nextEvent)->startOfDay());

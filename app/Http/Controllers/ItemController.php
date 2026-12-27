@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Items\CreateItem;
+use App\Enums\ItemStatus;
+use App\Enums\Permission;
 use App\Enums\PowerSource;
 use App\Http\Requests\Items\SaveItemRequest;
 use App\Http\Resources\EventResource;
@@ -60,8 +62,13 @@ class ItemController extends Controller
     {
         Gate::authorize('view', $item);
 
-        $item->load(['category', 'bookings.event.venue']);
         $user = $request->user();
+        $item->load(['category', 'bookings.event.venue']);
+
+        if ($user->can('viewAny', Item::class)) {
+            // Names, which ItemResource shows only when they are loaded.
+            $item->load(['user', 'bookings.repairer']);
+        }
 
         return Inertia::render('items/Show', [
             'item' => new ItemResource($item),
@@ -79,7 +86,11 @@ class ItemController extends Controller
             'can' => [
                 'update' => $user->can('update', $item),
                 'delete' => $user->can('delete', $item),
+                'addNote' => $user->can('addNote', $item),
+                'updateStatus' => $user->can('updateStatus', $item),
+                'take' => $user->can(Permission::FixAtEvents),
             ],
+            'statuses' => ItemStatus::options(),
         ]);
     }
 
@@ -128,10 +139,7 @@ class ItemController extends Controller
                 ))
                 ->orderBy('name')
                 ->get(['id', 'name', 'powered']),
-            'powerSources' => array_map(
-                fn (PowerSource $source) => ['value' => $source->value, 'label' => $source->label()],
-                PowerSource::cases(),
-            ),
+            'powerSources' => PowerSource::options(),
         ];
     }
 }

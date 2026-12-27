@@ -2,13 +2,19 @@
 
 use App\Enums\PolicyPage;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventCardsController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventItemController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ItemNoteController;
 use App\Http\Controllers\PolicyController;
+use App\Http\Controllers\RepairerController;
 use App\Http\Controllers\RsvpController;
+use App\Http\Controllers\WalkInController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -31,11 +37,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('items/{item}/bookings', [BookingController::class, 'store'])->name('items.bookings.store');
     Route::delete('items/{item}/bookings/{event}', [BookingController::class, 'destroy'])->withoutScopedBindings()->name('items.bookings.destroy');
 
+    Route::post('items/{item}/notes', ItemNoteController::class)->name('items.notes.store');
+
+    Route::resource('events', EventController::class)->except(['index', 'show'])->whereNumber('event');
     Route::put('events/{event}/rsvp', [RsvpController::class, 'update'])->name('events.rsvp.update');
     Route::delete('events/{event}/rsvp', [RsvpController::class, 'destroy'])->name('events.rsvp.destroy');
+
+    Route::get('events/{event}/check-in', [CheckInController::class, 'index'])->name('events.check-in.index');
+    Route::put('events/{event}/check-in/{item}', [CheckInController::class, 'store'])->withoutScopedBindings()->name('events.check-in.store');
+    Route::delete('events/{event}/check-in/{item}', [CheckInController::class, 'destroy'])->name('events.check-in.destroy');
+    Route::get('events/{event}/walk-in', [WalkInController::class, 'create'])->name('events.walk-in.create');
+    Route::post('events/{event}/walk-in', [WalkInController::class, 'store'])->name('events.walk-in.store');
+    Route::get('events/{event}/items', EventItemController::class)->name('events.items.index');
+    Route::put('events/{event}/items/{item}/repairer', RepairerController::class)->name('events.items.repairer');
+    Route::get('events/{event}/cards', EventCardsController::class)->name('events.cards');
 });
 
 // Addresses from the previous version of the site.
 Route::redirect('user/profile', '/settings/profile');
+Route::redirect('events/{event}/checkin', '/events/{event}/check-in')->whereNumber('event');
 
 require __DIR__.'/settings.php';

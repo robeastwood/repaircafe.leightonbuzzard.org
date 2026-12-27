@@ -15,6 +15,8 @@ void createInertiaApp({
         switch (true) {
             case name === 'Home':
                 return PublicLayout;
+            case name === 'events/Cards':
+                return []; // Printed, so nothing but the cards.
             case name === 'Contact':
             case name.startsWith('events/'):
             case name.startsWith('policies/'):

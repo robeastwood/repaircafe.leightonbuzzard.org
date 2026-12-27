@@ -23,6 +23,9 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  */
 class Booking extends Pivot
 {
+    /** How long after an event a repair note still counts towards its outcome. */
+    public const int LATE_NOTE_DAYS = 3;
+
     protected $table = 'event_item';
 
     public $incrementing = true;

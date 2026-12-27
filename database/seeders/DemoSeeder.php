@@ -42,7 +42,13 @@ class DemoSeeder extends Seeder
         $past = Event::factory()->past()->count(3)->recycle($venues)->create();
         $upcoming = Event::factory()->count(3)->recycle($venues)->create();
 
-        foreach ($past->concat($upcoming) as $event) {
+        // One that is on now, for trying out check-in and repairs.
+        $today = Event::factory()->recycle($venues)->create([
+            'starts_at' => today()->setTime(0, 30),
+            'ends_at' => today()->setTime(23, 30),
+        ]);
+
+        foreach ($past->concat($upcoming)->push($today) as $event) {
             $event->attendees()->attach($fixer, ['attendance' => Attendance::Fixing]);
             $event->attendees()->attach($volunteer, ['attendance' => Attendance::Helping]);
 

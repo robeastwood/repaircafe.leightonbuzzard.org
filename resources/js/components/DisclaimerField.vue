@@ -4,7 +4,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { show as policy } from '@/routes/policies';
 
-defineProps<{ error?: string }>();
+/** On behalf of a visitor when a volunteer is filling in the form. */
+defineProps<{ error?: string; forVisitor?: boolean }>();
 </script>
 
 <template>
@@ -18,7 +19,11 @@ defineProps<{ error?: string }>();
                 :aria-invalid="!!error"
             />
             <Label for="disclaimer" class="block leading-normal font-normal">
-                I have read and accept the
+                {{
+                    forVisitor
+                        ? 'The visitor has read and accepts the'
+                        : 'I have read and accept the'
+                }}
                 <a
                     :href="policy.url('repair-disclaimer')"
                     target="_blank"
@@ -31,8 +36,8 @@ defineProps<{ error?: string }>();
                     target="_blank"
                     class="underline underline-offset-4"
                     >health and safety policy</a
-                >. Repairs are done by volunteers on a best-efforts basis, and I
-                accept the risks.
+                >. Repairs are done by volunteers on a best-efforts basis, and
+                {{ forVisitor ? 'they accept' : 'I accept' }} the risks.
             </Label>
         </div>
         <InputError :message="error" />

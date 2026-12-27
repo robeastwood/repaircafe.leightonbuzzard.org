@@ -25,6 +25,7 @@ export type Booking = {
     event: EventSummary;
     checked_in_at: string | null;
     outcome: string | null;
+    repairer: { id: number; name: string } | null;
     can_cancel: boolean;
 };
 
@@ -37,7 +38,60 @@ export type Item = {
     category: { id: number; name: string };
     disclaimer_accepted: boolean;
     created_at: string;
+    /** Only sent to people who help at events. */
+    owner?: string | null;
     bookings?: Booking[];
 };
 
 export type Category = { id: number; name: string; powered: string };
+
+export type Person = { id: number; name: string };
+
+export type Venue = { id: number; name: string };
+
+export type EventFormValues = {
+    venue_id: number;
+    date: string;
+    start_time: string;
+    end_time: string;
+};
+
+/** An item in the list of repairs at an event. */
+export type EventItem = {
+    id: number;
+    description: string;
+    issue: string;
+    category: string;
+    status: Option<ItemStatus>;
+    owner: string | null;
+    checked_in_at: string | null;
+    repairer: Person | null;
+};
+
+export type CheckInItem = {
+    id: number;
+    description: string;
+    category: string;
+    disclaimer_accepted: boolean;
+    is_booked: boolean;
+    checked_in_at: string | null;
+    can_undo: boolean;
+};
+
+/** The id is null for people who never gave an email address. */
+export type Visitor = {
+    id: number | null;
+    name: string | null;
+    email: string | null;
+    items: CheckInItem[];
+};
+
+export type ItemCardDetails = {
+    id: number;
+    description: string;
+    issue: string;
+    category: string;
+    powered: string;
+    status: string;
+    owner: string | null;
+};

@@ -39,9 +39,12 @@ class EventPolicy
         return $user->can(Permission::ManageEvents);
     }
 
+    /**
+     * Once items have been checked in, the event is part of the repair history.
+     */
     public function delete(User $user, Event $event): bool
     {
-        return $user->can(Permission::ManageEvents);
+        return $user->can(Permission::ManageEvents) && ! $event->hasCheckedInItems();
     }
 
     public function restore(User $user, Event $event): bool

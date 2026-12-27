@@ -38,10 +38,11 @@ defineProps<{ event: EventSummary }>();
             </span>
             <span class="text-sm text-muted-foreground">
                 {{ plural(event.items_count ?? 0, 'item') }} booked in,
-                {{ plural(event.fixers_count ?? 0, 'fixer') }} so far
+                {{ plural(event.fixers_count ?? 0, 'fixer') }}
+                {{ event.has_finished ? 'came' : 'so far' }}
             </span>
             <AttendanceBadge
-                v-if="event.my_attendance"
+                v-if="event.my_attendance && !event.has_finished"
                 :attendance="event.my_attendance"
                 class="mt-1 w-fit"
             />

@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { Form, Head, Link, router } from '@inertiajs/vue3';
-import { Clock, MapPin, Plus } from '@lucide/vue';
+import {
+    ClipboardCheck,
+    Clock,
+    MapPin,
+    Plus,
+    Printer,
+    Wrench,
+} from '@lucide/vue';
 import { computed, ref } from 'vue';
 import RsvpController from '@/actions/App/Http/Controllers/RsvpController';
 import AttendanceBadge from '@/components/AttendanceBadge.vue';
@@ -16,6 +23,9 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/composables/useAuth';
 import { longDate, plural, timeRange } from '@/lib/dates';
 import { login, register } from '@/routes';
+import { cards, destroy, edit } from '@/routes/events';
+import { index as checkIn } from '@/routes/events/check-in';
+import { index as repairs } from '@/routes/events/items';
 import { create as addItem } from '@/routes/items';
 import { store as storeBooking } from '@/routes/items/bookings';
 import { edit as volunteering } from '@/routes/volunteering';
@@ -28,6 +38,13 @@ const props = defineProps<{
     attendanceOptions: Option<Attendance>[];
     myItems: Item[];
     bookableItems: Item[];
+    can: {
+        checkIn: boolean;
+        viewItems: boolean;
+        printCards: boolean;
+        update: boolean;
+        delete: boolean;
+    };
 }>();
 
 const { user } = useAuth();
@@ -106,6 +123,52 @@ const optionLabels: Record<Attendance, string> = {
                 This event has finished.
             </p>
         </div>
+
+        <section
+            v-if="Object.values(can).some(Boolean)"
+            class="grid gap-3 rounded-xl bg-muted p-4"
+        >
+            <h2 class="text-lg font-semibold">Running this event</h2>
+            <div class="flex flex-wrap gap-3">
+                <Button v-if="can.checkIn" size="lg" as-child>
+                    <Link :href="checkIn(event.id)"
+                        ><ClipboardCheck aria-hidden="true" /> Check in</Link
+                    >
+                </Button>
+                <Button
+                    v-if="can.viewItems"
+                    size="lg"
+                    :variant="can.checkIn ? 'outline' : 'default'"
+                    as-child
+                >
+                    <Link :href="repairs(event.id)"
+                        ><Wrench aria-hidden="true" /> Repairs</Link
+                    >
+                </Button>
+                <Button
+                    v-if="can.printCards"
+                    size="lg"
+                    variant="outline"
+                    as-child
+                >
+                    <Link :href="cards(event.id)"
+                        ><Printer aria-hidden="true" /> Item cards</Link
+                    >
+                </Button>
+                <Button v-if="can.update" size="lg" variant="outline" as-child>
+                    <Link :href="edit(event.id)">Edit</Link>
+                </Button>
+                <ConfirmButton
+                    v-if="can.delete"
+                    :url="destroy.url(event.id)"
+                    title="Cancel this event?"
+                    description="It comes off the website, along with its bookings. People who were coming aren’t told automatically."
+                    confirm-label="Cancel event"
+                >
+                    <Button size="lg" variant="ghost">Cancel event</Button>
+                </ConfirmButton>
+            </div>
+        </section>
 
         <section
             v-if="!user && !event.has_finished"

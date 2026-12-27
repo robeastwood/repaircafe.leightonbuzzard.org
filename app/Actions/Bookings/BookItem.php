@@ -2,7 +2,6 @@
 
 namespace App\Actions\Bookings;
 
-use App\Enums\Attendance;
 use App\Models\Event;
 use App\Models\Item;
 use Illuminate\Support\Facades\DB;
@@ -23,16 +22,6 @@ class BookItem
             throw ValidationException::withMessages(['disclaimer' => __('Please read and accept the repair disclaimer first.')]);
         }
 
-        DB::transaction(function () use ($item, $event) {
-            $item->bookings()->firstOrCreate(['event_id' => $event->id]);
-
-            if ($item->user_id !== null) {
-                // Leaves an existing RSVP alone: a fixer may bring their own item.
-                $event->rsvps()->firstOrCreate(
-                    ['user_id' => $item->user_id],
-                    ['attendance' => Attendance::Visiting],
-                );
-            }
-        });
+        DB::transaction(fn () => $event->book($item));
     }
 }

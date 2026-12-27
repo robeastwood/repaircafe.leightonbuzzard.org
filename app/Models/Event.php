@@ -124,6 +124,43 @@ class Event extends Model
         return $this->ends_at->isPast();
     }
 
+    public function checkInHasOpened(): bool
+    {
+        return now()->gte($this->starts_at->startOfDay());
+    }
+
+    public function hasCheckedInItems(): bool
+    {
+        return $this->bookings()->whereNotNull('checked_in_at')->exists();
+    }
+
+    /**
+     * Book an item in, once only, and note that its owner is coming.
+     */
+    public function book(Item $item): Booking
+    {
+        if ($item->user_id !== null) {
+            // Leaves an existing RSVP alone: a fixer may bring their own item.
+            $this->rsvps()->firstOrCreate(
+                ['user_id' => $item->user_id],
+                ['attendance' => Attendance::Visiting],
+            );
+        }
+
+        return $this->bookings()->firstOrCreate(['item_id' => $item->id]);
+    }
+
+    /**
+     * Events that are over, latest first.
+     *
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function past(Builder $query): void
+    {
+        $query->where('ends_at', '<', now())->orderByDesc('starts_at')->orderByDesc('id');
+    }
+
     /**
      * @return array<string, string>
      */
