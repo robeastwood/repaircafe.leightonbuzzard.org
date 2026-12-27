@@ -19,6 +19,14 @@ class RepairUpdate extends EmailNotification
      */
     public function __construct(public Item $item, public Collection $notes) {}
 
+    /**
+     * The notes may have been deleted while this was waiting in the queue.
+     */
+    public function shouldSend(User $user): bool
+    {
+        return $this->notes->isNotEmpty();
+    }
+
     public function toMail(User $user): MailMessage
     {
         $this->notes->loadMissing('user');
@@ -46,7 +54,7 @@ class RepairUpdate extends EmailNotification
     {
         $name = $this->plain($note->user->name ?? __('A volunteer'));
 
-        if ($note->status_new !== $note->status_orig) {
+        if ($note->changedStatus()) {
             $mail->line($this->html(__('**:name** marked it as **:status**.', ['name' => $name, 'status' => $note->status_new->label()])));
         }
 

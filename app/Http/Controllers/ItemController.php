@@ -77,7 +77,7 @@ class ItemController extends Controller
                 'note' => $note->note,
                 'author' => $note->user?->name,
                 'created_at' => $note->created_at,
-                'new_status' => $note->status_new === $note->status_orig ? null : $note->status_new->label(),
+                'new_status' => $note->changedStatus() ? $note->status_new->label() : null,
             ]),
             'bookableEvents' => $user->can('update', $item)
                 ? EventResource::collection(Event::query()->upcoming()->with('venue')
@@ -89,24 +89,36 @@ class ItemController extends Controller
                 'addNote' => $user->can('addNote', $item),
                 'updateStatus' => $user->can('updateStatus', $item),
                 'take' => $user->can(Permission::FixAtEvents),
+                'manageNotes' => $user->can(Permission::ManageItems),
             ],
             'statuses' => ItemStatus::options(),
         ]);
     }
 
-    public function edit(Item $item): Response
+    public function edit(Request $request, Item $item): Response
     {
         Gate::authorize('update', $item);
 
+        $canEditName = $item->user_id === null && $request->user()->can(Permission::ManageItems);
+
         return Inertia::render('items/Edit', [
             'item' => new ItemResource($item->load('category')),
+            // Only items brought by someone without an account have one.
+            'canEditVisitorName' => $canEditName,
+            'visitorName' => $canEditName ? $item->visitor_name : null,
             ...$this->formOptions($item),
         ]);
     }
 
     public function update(SaveItemRequest $request, Item $item): RedirectResponse
     {
-        $item->update($request->itemAttributes());
+        $item->fill($request->itemAttributes());
+
+        if ($request->mayChangeVisitorName()) {
+            $item->visitor_name = $request->validated('visitor_name');
+        }
+
+        $item->save();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Your changes are saved.')]);
 

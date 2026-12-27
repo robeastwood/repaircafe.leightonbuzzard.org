@@ -43,7 +43,7 @@ enum Permission: string
             self::ViewAnyItem => 'See everyone’s items, with their owners’ names',
             self::AddItemNotes => 'Add notes to any item',
             self::UpdateItemStatus => 'Change the status of items',
-            self::ManageItems => 'Edit and remove any item',
+            self::ManageItems => 'Edit and remove any item or repair note',
             self::FixAtEvents => 'Sign up to fix at events, and take items to repair',
             self::HelpAtEvents => 'Sign up to help at events',
             self::CheckInItems => 'Check in visitors and assign fixers',

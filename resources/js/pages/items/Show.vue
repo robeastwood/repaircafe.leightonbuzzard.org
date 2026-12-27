@@ -7,12 +7,13 @@ import EmptyState from '@/components/EmptyState.vue';
 import InputError from '@/components/InputError.vue';
 import ItemNumber from '@/components/ItemNumber.vue';
 import RepairerControl from '@/components/RepairerControl.vue';
+import RepairNote from '@/components/RepairNote.vue';
 import SelectInput from '@/components/SelectInput.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { longDate, shortDate, time } from '@/lib/dates';
+import { longDate, time } from '@/lib/dates';
 import { show as showEvent } from '@/routes/events';
 import { destroy, edit } from '@/routes/items';
 import {
@@ -20,17 +21,11 @@ import {
     store as storeBooking,
 } from '@/routes/items/bookings';
 import { store as storeNote } from '@/routes/items/notes';
-import type { EventSummary, Item, Option } from '@/types';
+import type { EventSummary, Item, Note, Option } from '@/types';
 
 defineProps<{
     item: Item;
-    notes: {
-        id: number;
-        note: string;
-        author: string | null;
-        created_at: string;
-        new_status: string | null;
-    }[];
+    notes: Note[];
     bookableEvents: EventSummary[];
     can: {
         update: boolean;
@@ -38,6 +33,7 @@ defineProps<{
         addNote: boolean;
         updateStatus: boolean;
         take: boolean;
+        manageNotes: boolean;
     };
     statuses: Option[];
 }>();
@@ -251,26 +247,12 @@ const status = ref('');
                 >
             </Form>
             <ol v-if="notes.length" class="grid gap-4">
-                <li
-                    v-for="note in notes"
-                    :key="note.id"
-                    class="rounded-xl border p-4"
-                >
-                    <p
-                        v-if="note.note"
-                        class="mb-2 max-w-prose break-words whitespace-pre-line"
-                    >
-                        {{ note.note }}
-                    </p>
-                    <p class="text-sm text-muted-foreground">
-                        {{ note.author ?? 'A former volunteer' }},
-                        {{ shortDate(note.created_at)
-                        }}{{
-                            note.new_status
-                                ? `. Marked as ${note.new_status}`
-                                : ''
-                        }}
-                    </p>
+                <li v-for="note in notes" :key="note.id">
+                    <RepairNote
+                        :note="note"
+                        :item-id="item.id"
+                        :can-manage="can.manageNotes"
+                    />
                 </li>
             </ol>
         </section>

@@ -13,6 +13,7 @@ use App\Http\Controllers\EventMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemNoteController;
+use App\Http\Controllers\NoteController;
 use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\RepairerController;
 use App\Http\Controllers\RsvpController;
@@ -45,6 +46,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('items/{item}/bookings/{event}', [BookingController::class, 'destroy'])->withoutScopedBindings()->name('items.bookings.destroy');
 
     Route::post('items/{item}/notes', ItemNoteController::class)->name('items.notes.store');
+    Route::scopeBindings()->group(function () {
+        Route::put('items/{item}/notes/{note}', [NoteController::class, 'update'])->name('items.notes.update');
+        Route::delete('items/{item}/notes/{note}', [NoteController::class, 'destroy'])->name('items.notes.destroy');
+    });
 
     Route::resource('events', EventController::class)->except(['index', 'show'])->whereNumber('event');
     Route::put('events/{event}/rsvp', [RsvpController::class, 'update'])->name('events.rsvp.update');

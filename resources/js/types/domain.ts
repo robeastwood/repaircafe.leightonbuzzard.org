@@ -45,6 +45,16 @@ export type Item = {
 
 export type Category = { id: number; name: string; powered: string };
 
+/** An entry in an item's repair history. */
+export type Note = {
+    id: number;
+    note: string;
+    author: string | null;
+    created_at: string;
+    /** Only when the note changed it. */
+    new_status: string | null;
+};
+
 export type Person = { id: number; name: string };
 
 export type Venue = { id: number; name: string };
