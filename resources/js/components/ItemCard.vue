@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import { CalendarDays } from '@lucide/vue';
+import { computed } from 'vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import { shortDate } from '@/lib/dates';
+import { show } from '@/routes/items';
+import type { Item } from '@/types';
+
+const props = defineProps<{ item: Item }>();
+
+const nextEvent = computed(
+    () =>
+        props.item.bookings?.findLast((booking) => !booking.event.has_finished)
+            ?.event,
+);
+</script>
+
+<template>
+    <Link
+        :href="show(item.id)"
+        class="grid gap-2 rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+        <span class="flex items-start justify-between gap-3">
+            <span class="min-w-0">
+                <span class="block font-semibold break-words">{{
+                    item.description
+                }}</span>
+                <span class="text-sm text-muted-foreground">
+                    Item {{ item.id }}, {{ item.category.name }}
+                </span>
+            </span>
+            <StatusBadge :status="item.status" />
+        </span>
+        <span
+            v-if="nextEvent"
+            class="flex items-center gap-1.5 text-sm text-muted-foreground"
+        >
+            <CalendarDays class="size-4" aria-hidden="true" />
+            Booked in for {{ shortDate(nextEvent.starts_at) }}
+        </span>
+    </Link>
+</template>

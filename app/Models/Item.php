@@ -98,6 +98,17 @@ class Item extends Model
         }
     }
 
+    /**
+     * Items there may still be a reason to bring to an event.
+     *
+     * @param  Builder<Item>  $query
+     */
+    #[Scope]
+    protected function needingRepair(Builder $query): void
+    {
+        $query->whereNotIn('status', [ItemStatus::Fixed, ItemStatus::Unfixable]);
+    }
+
     public function isOwnedBy(User $user): bool
     {
         return $this->user_id === $user->id;

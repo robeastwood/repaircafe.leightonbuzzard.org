@@ -8,8 +8,8 @@
         "dev": "vite",
         "lint": "oxlint --deny-warnings",
         "lint:fix": "oxlint --fix --deny-warnings",
-        "format": "oxfmt resources vite.config.ts",
-        "format:check": "oxfmt --check resources vite.config.ts",
+        "format": "oxfmt --threads=4 resources vite.config.ts",
+        "format:check": "oxfmt --threads=4 --check resources vite.config.ts",
         "check": "npm run lint && npm run format:check",
         "check:fix": "npm run lint:fix && npm run format",
         "types:check": "vue-tsc --noEmit"

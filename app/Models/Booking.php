@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  * @property ItemStatus|null $outcome
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
+ * @property-read Event|null $event
+ * @property-read Item|null $item
  */
 class Booking extends Pivot
 {

@@ -38,6 +38,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'turnstileSiteKey' => config('services.turnstile.site_key'),
             'auth' => [
                 'user' => $request->user()?->withoutRelations(),
                 'permissions' => fn () => $request->user()?->getAllPermissions()->pluck('name') ?? [],

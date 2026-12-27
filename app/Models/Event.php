@@ -47,6 +47,14 @@ class Event extends Model
     }
 
     /**
+     * @return HasMany<Rsvp, $this>
+     */
+    public function rsvps(): HasMany
+    {
+        return $this->hasMany(Rsvp::class);
+    }
+
+    /**
      * @return BelongsToMany<Item, $this, Booking, 'booking'>
      */
     public function items(): BelongsToMany

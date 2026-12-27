@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
+import { useTemplateRef } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
+import TurnstileWidget from '@/components/TurnstileWidget.vue';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
+import { show as policy } from '@/routes/policies';
 import { store } from '@/routes/register';
 
 defineProps<{
@@ -17,9 +21,11 @@ defineProps<{
 defineOptions({
     layout: {
         title: 'Create an account',
-        description: 'Enter your details below to create your account',
+        description: 'Then add your broken items and book them into an event',
     },
 });
+
+const turnstile = useTemplateRef('turnstile');
 </script>
 
 <template>
@@ -29,6 +35,7 @@ defineOptions({
         v-bind="store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
+        @error="turnstile?.reset()"
         class="flex flex-col gap-6"
     >
         <div class="grid gap-6">
@@ -88,6 +95,39 @@ defineOptions({
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
+
+            <div class="grid gap-2">
+                <div class="flex items-start gap-3">
+                    <Checkbox
+                        id="terms"
+                        name="terms"
+                        value="1"
+                        class="mt-0.5"
+                    />
+                    <Label for="terms" class="block leading-normal font-normal">
+                        I agree to the
+                        <a
+                            :href="policy.url('privacy-policy')"
+                            target="_blank"
+                            class="underline underline-offset-4"
+                            >privacy policy</a
+                        >
+                        and
+                        <a
+                            :href="policy.url('health-and-safety')"
+                            target="_blank"
+                            class="underline underline-offset-4"
+                            >health and safety policy</a
+                        >
+                    </Label>
+                </div>
+                <InputError :message="errors.terms" />
+            </div>
+
+            <TurnstileWidget
+                ref="turnstile"
+                :error="errors['cf-turnstile-response']"
+            />
 
             <Button
                 type="submit"

@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import AppLogo from '@/components/AppLogo.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { home } from '@/routes';
 import type { BreadcrumbItem } from '@/types';
 
 withDefaults(
@@ -22,6 +25,9 @@ withDefaults(
             <template v-if="breadcrumbs && breadcrumbs.length > 0">
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </template>
+            <Link v-else :href="home()" class="flex items-center md:hidden">
+                <AppLogo />
+            </Link>
         </div>
     </header>
 </template>

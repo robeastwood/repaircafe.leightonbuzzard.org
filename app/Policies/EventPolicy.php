@@ -21,6 +21,14 @@ class EventPolicy
         return true;
     }
 
+    /**
+     * Seeing who is coming to fix and help. Everyone else sees numbers only.
+     */
+    public function viewTeam(User $user, Event $event): bool
+    {
+        return $user->canAny([Permission::FixAtEvents, Permission::HelpAtEvents, Permission::ManageEvents]);
+    }
+
     public function create(User $user): bool
     {
         return $user->can(Permission::ManageEvents);
