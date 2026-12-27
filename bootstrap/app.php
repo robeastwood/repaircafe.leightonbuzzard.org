@@ -22,6 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->append(AddSecurityHeaders::class);
 
+        // Changing a password logs out every other device.
+        $middleware->authenticateSessions();
+
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,

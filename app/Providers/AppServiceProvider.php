@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Actions\Access\SecureUnconfirmedAccount;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -34,6 +36,10 @@ class AppServiceProvider extends ServiceProvider
         // confirmation link does.
         Event::listen(function (PasswordReset $event) {
             if ($event->user instanceof MustVerifyEmail && ! $event->user->hasVerifiedEmail()) {
+                if ($event->user instanceof User) {
+                    app(SecureUnconfirmedAccount::class)->removeOtherWaysIn($event->user);
+                }
+
                 $event->user->markEmailAsVerified();
             }
         });

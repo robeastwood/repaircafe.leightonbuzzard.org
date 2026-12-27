@@ -2,6 +2,12 @@
 
 return [
 
+    // Page data kept for the Back button, which includes people's details.
+    // Browsers can only do this over HTTPS.
+    'history' => [
+        'encrypt' => (bool) env('INERTIA_ENCRYPT_HISTORY', env('APP_ENV') === 'production'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Server Side Rendering

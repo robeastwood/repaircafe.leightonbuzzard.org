@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { Form, Head, usePage } from '@inertiajs/vue3';
 import { Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/DeleteUser.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
+import PasswordInput from '@/components/PasswordInput.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -28,6 +29,7 @@ defineOptions({
 
 const page = usePage();
 const user = computed(() => page.props.auth.user as User);
+const email = ref(user.value.email);
 </script>
 
 <template>
@@ -68,12 +70,31 @@ const user = computed(() => page.props.auth.user as User);
                     type="email"
                     class="mt-1 block w-full"
                     name="email"
-                    :default-value="user.email"
+                    v-model="email"
                     required
                     autocomplete="username"
                     placeholder="Email address"
                 />
                 <InputError class="mt-2" :message="errors.email" />
+            </div>
+
+            <div v-if="email !== user.email" class="grid gap-2">
+                <Label for="current_password">Your password</Label>
+                <PasswordInput
+                    id="current_password"
+                    name="current_password"
+                    autocomplete="current-password"
+                    required
+                    aria-describedby="current-password-help"
+                />
+                <p
+                    id="current-password-help"
+                    class="text-sm text-muted-foreground"
+                >
+                    Needed to change your email address. We’ll send a link to
+                    the new one to confirm it.
+                </p>
+                <InputError :message="errors.current_password" />
             </div>
 
             <div v-if="page.props.mustVerifyEmail && !user.email_verified_at">

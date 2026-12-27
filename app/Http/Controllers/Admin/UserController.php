@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\Access\ChangeUserRoles;
+use App\Actions\Access\SecureUnconfirmedAccount;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
-use App\Notifications\AccountInvitation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,7 +82,7 @@ class UserController extends Controller
         ]);
     }
 
-    public function update(UpdateUserRequest $request, User $user, ChangeUserRoles $changeUserRoles): RedirectResponse
+    public function update(UpdateUserRequest $request, User $user, ChangeUserRoles $changeUserRoles, SecureUnconfirmedAccount $secureAccount): RedirectResponse
     {
         $wasVerified = $user->hasVerifiedEmail();
 
@@ -107,7 +107,7 @@ class UserController extends Controller
 
         if ($emailChanged) {
             // Someone who has never got in needs a password as well as a link.
-            $wasVerified ? $user->sendEmailVerificationNotification() : $user->notify(new AccountInvitation);
+            $wasVerified ? $user->sendEmailVerificationNotification() : $secureAccount->invite($user);
         }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Your changes are saved.')]);
@@ -118,12 +118,12 @@ class UserController extends Controller
     /**
      * Send the link for choosing a password again.
      */
-    public function invite(User $user): RedirectResponse
+    public function invite(User $user, SecureUnconfirmedAccount $secureAccount): RedirectResponse
     {
         Gate::authorize('update', $user);
         abort_if($user->hasVerifiedEmail(), 404);
 
-        $user->notify(new AccountInvitation);
+        $secureAccount->invite($user);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('The invitation is on its way.')]);
 

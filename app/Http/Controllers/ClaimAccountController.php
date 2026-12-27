@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Access\SecureUnconfirmedAccount;
 use App\Concerns\PasswordValidationRules;
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
@@ -35,7 +36,7 @@ class ClaimAccountController extends Controller
         ]);
     }
 
-    public function store(Request $request, User $user, string $hash): RedirectResponse
+    public function store(Request $request, User $user, string $hash, SecureUnconfirmedAccount $secureAccount): RedirectResponse
     {
         $this->ensureAddressMatches($user, $hash);
         abort_if($user->hasVerifiedEmail(), 403);
@@ -45,6 +46,7 @@ class ClaimAccountController extends Controller
             'terms' => ['accepted'],
         ], ['terms.accepted' => __('Please read and accept the policies.')]);
 
+        $secureAccount->removeOtherWaysIn($user);
         $user->forceFill(['password' => $input['password'], 'email_verified_at' => now()])->save();
         event(new Verified($user));
 

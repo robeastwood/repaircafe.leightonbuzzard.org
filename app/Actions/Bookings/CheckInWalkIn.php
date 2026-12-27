@@ -2,17 +2,21 @@
 
 namespace App\Actions\Bookings;
 
+use App\Actions\Access\SecureUnconfirmedAccount;
 use App\Actions\Items\CreateItem;
 use App\Models\Event;
 use App\Models\Item;
 use App\Models\User;
-use App\Notifications\AccountInvitation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class CheckInWalkIn
 {
-    public function __construct(private CreateItem $createItem, private CheckInItem $checkInItem) {}
+    public function __construct(
+        private CreateItem $createItem,
+        private CheckInItem $checkInItem,
+        private SecureUnconfirmedAccount $secureAccount,
+    ) {}
 
     /**
      * Add and check in an item that was not registered beforehand.
@@ -23,15 +27,15 @@ class CheckInWalkIn
     {
         return DB::transaction(function () use ($event, $attributes, $visitor, $name, $email) {
             if ($visitor === null && $email !== null) {
-                // Nobody knows this password. The visitor chooses their own from the invitation.
                 $visitor = User::query()->firstOrCreate(
                     ['email' => Str::lower($email)],
                     ['name' => $name, 'password' => Str::password(40)],
                 );
+            }
 
-                if ($visitor->wasRecentlyCreated) {
-                    $visitor->notify(new AccountInvitation);
-                }
+            // Once is enough: after that nobody can log in without the invitation.
+            if ($visitor !== null && ! $visitor->hasVerifiedEmail() && $visitor->invited_at === null) {
+                $this->secureAccount->invite($visitor);
             }
 
             $item = $this->createItem->handle($visitor, $attributes, visitorName: $visitor === null ? $name : null);
