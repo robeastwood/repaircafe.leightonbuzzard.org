@@ -2,6 +2,12 @@
 
 return [
 
+    // Page data kept for the Back button, which includes people's details.
+    // Browsers can only do this over HTTPS.
+    'history' => [
+        'encrypt' => (bool) env('INERTIA_ENCRYPT_HISTORY', env('APP_ENV') === 'production'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Server Side Rendering
@@ -16,7 +22,7 @@ return [
     */
 
     'ssr' => [
-        'enabled' => true,
+        'enabled' => env('INERTIA_SSR_ENABLED', false),
         'url' => 'http://127.0.0.1:13714',
         // 'bundle' => base_path('bootstrap/ssr/ssr.mjs'),
 

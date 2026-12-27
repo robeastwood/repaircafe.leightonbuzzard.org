@@ -31,6 +31,22 @@ With Laravel Herd the site is served from the folder name, for example http://re
 
 Laravel Boost is installed. Run `php artisan boost:install` once to generate the local agent files, which are not committed. Shared project rules live in `.ai/rules`.
 
+## Emails, the queue and the scheduler
+
+Emails are queued, so they only go out while a queue worker runs. `composer run dev` starts one, or run `php artisan queue:listen` on its own.
+
+`MAIL_MAILER` decides where they go:
+
+- `log` writes them to `storage/logs/laravel.log`
+- `smtp` shows them in Laravel Herd's Mails window, with the host and port from `.env.example`
+- `postmark` really sends them, and is for production only
+
+The scheduler sends event reminders the day before. To try it locally, run `php artisan events:send-reminders`.
+
+## Launching
+
+See [docs/launch.md](docs/launch.md) for setting up Laravel Cloud, importing the old data and switching over.
+
 ## Earlier versions
 
 The tags `legacy-v1` (Laravel 9, Livewire) and `legacy-filament` (Laravel 12, Filament) mark the versions this one replaces.

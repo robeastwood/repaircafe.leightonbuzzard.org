@@ -38,8 +38,10 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'turnstileSiteKey' => config('services.turnstile.site_key'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user()?->withoutRelations(),
+                'permissions' => fn () => $request->user()?->getAllPermissions()->pluck('name') ?? [],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

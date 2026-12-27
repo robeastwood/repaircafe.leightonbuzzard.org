@@ -55,7 +55,8 @@ return [
 
         'postmark' => [
             'transport' => 'postmark',
-            // 'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),
+            // Left empty, Postmark uses the server's main transactional stream.
+            'message_stream_id' => env('POSTMARK_MESSAGE_STREAM_ID'),
             // 'client' => [
             //     'timeout' => 5,
             // ],
@@ -123,6 +124,13 @@ return [
     | Messages sent through the public contact form are delivered here.
     |
     */
+
+    'markdown' => [
+        // resources/views/vendor/mail/html/themes/repaircafe.css
+        'theme' => 'repaircafe',
+        'paths' => [resource_path('views/vendor/mail')],
+        'extensions' => [],
+    ],
 
     'contact_address' => env('MAIL_CONTACT_ADDRESS', 'hello@example.com'),
 
