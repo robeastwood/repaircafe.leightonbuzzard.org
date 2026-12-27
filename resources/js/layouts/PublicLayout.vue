@@ -10,6 +10,25 @@ import { index as events } from '@/routes/events';
 import { index as policies, show as policy } from '@/routes/policies';
 
 const { user } = useAuth();
+
+const pages = [
+    { title: 'Repair Disclaimer', href: policy('repair-disclaimer') },
+    { title: 'Privacy Policy', href: policy('privacy-policy') },
+    { title: 'Policies', href: policies() },
+    { title: 'Contact Us', href: contact() },
+];
+
+const otherSites = [
+    {
+        title: 'Totally Leighton Buzzard',
+        href: 'https://totallylb.wordpress.com',
+    },
+    { title: 'Repair Cafe movement', href: 'https://www.repaircafe.org/en/' },
+    {
+        title: 'Restarters group',
+        href: 'https://restarters.net/group/view/821',
+    },
+];
 </script>
 
 <template>
@@ -68,32 +87,46 @@ const { user } = useAuth();
 
         <footer class="bg-brand text-brand-foreground">
             <div
-                class="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-x-8 gap-y-4 px-4 py-8 text-sm"
+                class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 text-sm md:grid-cols-[2fr_1fr_1fr]"
             >
-                <p>
-                    Repair Cafe Leighton Buzzard is run by volunteers from
-                    <a
-                        href="https://totallylb.wordpress.com/"
-                        class="underline underline-offset-4"
-                        >Totally Leighton Buzzard</a
-                    >.
-                </p>
-                <nav aria-label="Policies" class="flex flex-wrap gap-x-6">
-                    <Link
-                        :href="policy('privacy-policy')"
-                        class="underline-offset-4 hover:underline"
-                        >Privacy</Link
-                    >
-                    <Link
-                        :href="policy('repair-disclaimer')"
-                        class="underline-offset-4 hover:underline"
-                        >Repair disclaimer</Link
-                    >
-                    <Link
-                        :href="policies()"
-                        class="underline-offset-4 hover:underline"
-                        >All policies</Link
-                    >
+                <div class="grid content-start gap-2">
+                    <h2 class="text-lg font-semibold">Let’s keep in touch!</h2>
+                    <p>
+                        Find us on social media.
+                        <a
+                            href="https://www.facebook.com/groups/repaircafelb"
+                            class="underline underline-offset-4"
+                            >Join our Facebook group</a
+                        >
+                    </p>
+                </div>
+                <nav aria-labelledby="find-out-more">
+                    <h2 id="find-out-more" class="font-semibold">
+                        Find out more
+                    </h2>
+                    <ul class="mt-2 grid gap-1">
+                        <li v-for="link in pages" :key="link.title">
+                            <Link
+                                :href="link.href"
+                                class="inline-block py-1 underline-offset-4 hover:underline"
+                                >{{ link.title }}</Link
+                            >
+                        </li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="helpful-links">
+                    <h2 id="helpful-links" class="font-semibold">
+                        Helpful Links
+                    </h2>
+                    <ul class="mt-2 grid gap-1">
+                        <li v-for="link in otherSites" :key="link.title">
+                            <a
+                                :href="link.href"
+                                class="inline-block py-1 underline-offset-4 hover:underline"
+                                >{{ link.title }}</a
+                            >
+                        </li>
+                    </ul>
                 </nav>
             </div>
         </footer>

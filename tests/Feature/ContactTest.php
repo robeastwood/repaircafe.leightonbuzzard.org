@@ -4,6 +4,7 @@ use App\Mail\ContactMessage;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Inertia\Testing\AssertableInertia as Assert;
 
 function contactMessage(array $overrides = []): array
 {
@@ -60,3 +61,8 @@ it('rejects invalid messages', function (string $field, string $value) {
     'no message' => ['message', ''],
     'very long message' => ['message', str_repeat('a', 2001)],
 ]);
+
+it('shows the address to write to', function () {
+    $this->get(route('contact.create'))
+        ->assertInertia(fn (Assert $page) => $page->where('email', 'repaircafe@leightonbuzzard.org'));
+});

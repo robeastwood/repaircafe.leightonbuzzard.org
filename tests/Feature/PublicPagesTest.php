@@ -4,6 +4,7 @@ use App\Enums\Attendance;
 use App\Enums\PolicyPage;
 use App\Models\Event;
 use App\Models\Item;
+use App\Models\Note;
 use App\Models\Skill;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -64,4 +65,29 @@ it('serves every policy at its original address', function (PolicyPage $policy) 
 
 it('redirects the old profile address', function () {
     $this->get('/user/profile')->assertRedirect('/settings/profile');
+});
+
+it('sends the old, empty terms page to the policies', function () {
+    $this->get('/terms-of-service')->assertRedirect('/policies');
+    $this->get('/policies')->assertDontSee('Terms of service');
+});
+
+// Each of these is something the privacy policy tells people.
+it('deletes what the privacy policy says it does, and keeps repairs without a name', function () {
+    $user = User::factory()->fixer()->create();
+    $user->skills()->attach(Skill::factory()->create());
+    $item = Item::factory()->for($user)->create();
+    $event = Event::factory()->create();
+    $event->book($item);
+    $note = Note::factory()->for($item)->for($user)->create();
+
+    $this->actingAs($user)->delete(route('profile.destroy'), ['password' => 'password'])->assertSessionHasNoErrors();
+
+    $this->assertModelMissing($user);
+    foreach (['event_user', 'skill_user', 'model_has_roles'] as $table) {
+        $this->assertDatabaseEmpty($table);
+    }
+    expect($item->fresh())->user_id->toBeNull()->ownerName()->toBeNull()
+        ->and($note->fresh()->user_id)->toBeNull()
+        ->and($event->bookings()->count())->toBe(1);
 });
