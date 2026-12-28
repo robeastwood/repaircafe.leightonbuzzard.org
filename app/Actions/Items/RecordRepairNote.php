@@ -3,6 +3,7 @@
 namespace App\Actions\Items;
 
 use App\Enums\ItemStatus;
+use App\Jobs\EmailRepairUpdates;
 use App\Models\Booking;
 use App\Models\Item;
 use App\Models\Note;
@@ -32,6 +33,8 @@ class RecordRepairNote
             if ($author->can('updateStatus', $item)) {
                 $this->recordOutcome($item);
             }
+
+            EmailRepairUpdates::dispatch($item);
 
             return $note;
         });

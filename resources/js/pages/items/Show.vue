@@ -237,7 +237,7 @@ const status = ref('');
                         {{
                             item.owner === undefined
                                 ? 'Anything our fixers should know. Everyone who helps at events can read this, and we email it to your fixer if you have one.'
-                                : 'What you found, what you did, any parts needed. The owner can read this, and we email it to them about an hour later.'
+                                : 'What you found, what you did, any parts needed. The owner can read this, and we email it to them within a few minutes.'
                         }}
                     </p>
                     <InputError :message="errors.note" />

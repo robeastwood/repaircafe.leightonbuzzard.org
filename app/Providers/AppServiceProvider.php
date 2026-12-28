@@ -33,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
-        // So that `composer run dev` sends reminders and repair updates too.
+        // So that `composer run dev` sends reminders too.
         DevCommands::artisan('schedule:work', 'scheduler');
 
         // Resetting a password by email proves the address just as well as the

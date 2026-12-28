@@ -6,35 +6,24 @@ use App\Models\Item;
 use App\Models\Note;
 use App\Models\User;
 use App\Notifications\RepairUpdate;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Email people about new notes on their items. Notes are held back until an
- * item has been quiet for a while, so that a burst of them makes one email.
+ * Email the owner and the fixer about everything on an item that they have not
+ * been told about yet, in one email each.
  */
 class SendRepairUpdates
 {
-    public const int QUIET_MINUTES = 60;
-
-    /**
-     * @return int how many items had news
-     */
-    public function handle(int $quietMinutes = self::QUIET_MINUTES): int
+    public function handle(Item $item): void
     {
-        $items = Item::query()
-            ->whereHas('notes', fn (Builder $query) => $query->where('is_email_due', true))
-            ->whereDoesntHave('notes', fn (Builder $query) => $query
-                ->where('is_email_due', true)
-                ->where('created_at', '>', now()->subMinutes($quietMinutes)))
-            ->get();
-
-        foreach ($items as $item) {
-            DB::transaction(fn () => $this->send($item));
+        // Removed since the note was written. Its notes stay due, in case it
+        // is put back.
+        if ($item->trashed()) {
+            return;
         }
 
-        return $items->count();
+        DB::transaction(fn () => $this->send($item));
     }
 
     private function send(Item $item): void

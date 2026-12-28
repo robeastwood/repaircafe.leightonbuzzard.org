@@ -1,15 +1,15 @@
 <?php
 
 use App\Console\Commands\SendEventRemindersCommand;
-use App\Console\Commands\SendRepairUpdatesCommand;
 use Illuminate\Support\Facades\Schedule;
 
-// Tries every hour of the day before, so a missed run is caught up with. Each
-// event is only ever reminded about once.
-Schedule::command(SendEventRemindersCommand::class)->hourly()->between('9:00', '20:00')->withoutOverlapping()->onOneServer();
+// The live site sleeps when nobody is using it, and every time listed here wakes
+// it up. Keep everything at 9:00 and 18:00. Limits such as between() do not
+// help: the site is still woken, only to find there is nothing to do.
 
-// Not at night. Anything written late goes out in the morning.
-Schedule::command(SendRepairUpdatesCommand::class)->everyTenMinutes()->between('8:00', '21:00')->withoutOverlapping()->onOneServer();
+// The day before, with a second try in the evening. Each event is only ever
+// reminded about once.
+Schedule::command(SendEventRemindersCommand::class)->twiceDaily(9, 18)->onOneServer();
 
-Schedule::command('auth:clear-resets')->daily()->onOneServer();
-Schedule::command('queue:prune-failed', ['--hours' => 24 * 30])->daily()->onOneServer();
+Schedule::command('auth:clear-resets')->dailyAt('9:00')->onOneServer();
+Schedule::command('queue:prune-failed', ['--hours' => 24 * 30])->dailyAt('9:00')->onOneServer();

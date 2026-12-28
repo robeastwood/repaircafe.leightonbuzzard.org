@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Items\SendRepairUpdates;
 use App\Enums\ItemStatus;
 use App\Enums\Permission;
 use App\Models\Item;
@@ -25,7 +26,7 @@ it('lets an organiser change a note, keeping its author and date and emailing no
 
     $this->actingAs($this->organiser);
     ($this->change)('Rang the owner')->assertSessionHasNoErrors();
-    $this->artisan('items:send-repair-updates --now');
+    app(SendRepairUpdates::class)->handle($this->item);
 
     expect($this->note->fresh())->note->toBe('Rang the owner')->user_id->toBe($this->author->id)->created_at->toEqual($written);
     Notification::assertNothingSent();

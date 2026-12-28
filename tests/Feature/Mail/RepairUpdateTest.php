@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\EmailRepairUpdates;
 use App\Models\Event;
 use App\Models\Item;
 use App\Models\Note;
@@ -7,6 +8,7 @@ use App\Models\User;
 use App\Notifications\RepairUpdate;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Queue;
 
 beforeEach(function () {
     $this->travelTo('2026-07-25 11:00');
@@ -21,22 +23,28 @@ beforeEach(function () {
 
         return $event;
     };
-    $this->run = fn () => $this->artisan('items:send-repair-updates')->assertSuccessful();
+    // Works through the queued jobs as a worker would, with a fresh copy of the
+    // item. Runs earlier jobs again too, which must not send anything twice.
+    $this->run = fn () => Queue::pushed(EmailRepairUpdates::class)
+        ->each(fn (EmailRepairUpdates $job) => app()->call([unserialize(serialize($job)), 'handle']));
+
+    Queue::fake([EmailRepairUpdates::class]);
 });
 
 describe('when emails go', function () {
     beforeEach(fn () => Notification::fake());
 
-    it('tells the owner once the item has been quiet for an hour, in one email', function () {
+    it('queues an email for each note, two minutes later', function () {
         ($this->write)($this->fixer, ['note' => 'Opened it up']);
-        $this->travel(40)->minutes();
+
+        Queue::assertPushed(EmailRepairUpdates::class, fn (EmailRepairUpdates $job) => $job->item->is($this->item) && $job->delay === 120);
+        Notification::assertNothingSent();
+    });
+
+    it('tells the owner about a few quick notes in one email', function () {
+        ($this->write)($this->fixer, ['note' => 'Opened it up']);
         ($this->write)($this->fixer, ['note' => 'New fuse', 'status' => 'fixed']);
 
-        $this->travel(59)->minutes();
-        ($this->run)();
-        Notification::assertNothingSent();
-
-        $this->travel(1)->minutes();
         ($this->run)();
         ($this->run)();
 
@@ -47,10 +55,8 @@ describe('when emails go', function () {
 
     it('sends only what is new the next time', function () {
         ($this->write)($this->fixer, ['note' => 'First']);
-        $this->travel(2)->hours();
         ($this->run)();
         ($this->write)($this->fixer, ['note' => 'Second']);
-        $this->travel(2)->hours();
         ($this->run)();
 
         Notification::assertSentToTimes($this->owner, RepairUpdate::class, 2);
@@ -63,7 +69,6 @@ describe('when emails go', function () {
         Notification::assertNothingSent();
 
         ($this->write)($this->fixer, ['note' => 'New']);
-        $this->travel(2)->hours();
         ($this->run)();
 
         Notification::assertSentTo($this->owner, RepairUpdate::class, fn (RepairUpdate $email) => $email->notes->pluck('note')->all() === ['New']);
@@ -75,7 +80,6 @@ describe('when emails go', function () {
         ($this->giveTo)($this->fixer);
 
         ($this->write)($this->owner, ['note' => 'The part has arrived']);
-        $this->travel(1)->hours();
         ($this->run)();
 
         Notification::assertSentToTimes($this->fixer, RepairUpdate::class, 1);
@@ -86,7 +90,6 @@ describe('when emails go', function () {
         ($this->giveTo)($this->fixer);
         ($this->write)($this->fixer, ['note' => 'Needs a belt']);
         ($this->write)($this->owner, ['note' => 'I have ordered one']);
-        $this->travel(1)->hours();
         ($this->run)();
 
         Notification::assertSentTo($this->owner, RepairUpdate::class, fn (RepairUpdate $email) => $email->notes->pluck('note')->all() === ['Needs a belt']);
@@ -97,7 +100,6 @@ describe('when emails go', function () {
         $arrange->call($this);
 
         ($this->write)($this->{$author}, ['note' => 'Hello']);
-        $this->travel(2)->hours();
         ($this->run)();
 
         Notification::assertNothingSent();
@@ -122,16 +124,19 @@ describe('when emails go', function () {
         ($this->giveTo)($this->fixer);
 
         ($this->write)($this->fixer, ['note' => 'Fixed it myself', 'status' => 'fixed']);
-        $this->travel(2)->hours();
         ($this->run)();
 
         Notification::assertNothingSent();
     });
 
-    it('can be sent without waiting', function () {
+    it('sends nothing about an item that has been removed, unless it is put back', function () {
         ($this->write)($this->fixer, ['note' => 'Done']);
+        $this->item->delete();
+        ($this->run)();
+        Notification::assertNothingSent();
 
-        $this->artisan('items:send-repair-updates --now')->expectsOutputToContain('One item had news')->assertSuccessful();
+        $this->item->restore();
+        ($this->run)();
 
         Notification::assertSentToTimes($this->owner, RepairUpdate::class, 1);
     });
@@ -140,7 +145,7 @@ describe('when emails go', function () {
 it('says which item, its status, and who wrote what', function () {
     ($this->write)($this->fixer, ['note' => "Needs a [belt](http://evil.example) <b>now</b>\nand a fuse", 'status' => 'awaitingparts']);
     ($this->write)($this->fixer, ['status' => 'fixed']);
-    $this->artisan('items:send-repair-updates --now');
+    ($this->run)();
 
     $email = Mail::mailer()->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
 

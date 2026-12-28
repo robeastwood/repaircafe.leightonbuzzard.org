@@ -41,12 +41,13 @@ Emails are queued, so they only go out while a queue worker runs. `composer run 
 - `smtp` shows them in Laravel Herd's Mails window, with the host and port from `.env.example`
 - `postmark` really sends them, and is for production only
 
-The scheduler sends event reminders the day before, and repair updates once an item has been quiet for an hour. `composer run dev` runs it. To send them without waiting:
+The scheduler sends event reminders at 9:00 the day before, and tries again at 18:00. `composer run dev` runs it. To send them without waiting:
 
 ```
 php artisan events:send-reminders
-php artisan items:send-repair-updates --now
 ```
+
+When someone adds a note to an item, its owner or fixer is emailed two minutes later, so that a few quick notes make one email. The queue does this, not the scheduler.
 
 ## Launching
 
