@@ -14,6 +14,7 @@
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/fortify": "^1.45.0",
         "laravel/framework": "^13.17",
+        "laravel/nightwatch": "*",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.14",
         "spatie/laravel-permission": "^8.6",
