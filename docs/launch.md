@@ -14,15 +14,30 @@ How to set up hosting, carry the old site's data over and switch the domain. Wri
 
 ## 1. Create the environments
 
-Create an application from the GitHub repository, with two environments: `staging` and `production`. Until launch, both deploy the `develop` branch. For each:
+Create an application from the GitHub repository, with three environments:
+
+| Environment | Branch | For | Data |
+|---|---|---|---|
+| `develop` | `develop` | Trying out new work | Invented only |
+| `staging` | `staging` | Rehearsing the import, and a last check before a release | A copy of the real data, until a week after launch |
+| `production` | `staging` until launch, then `main` | The live site | Real |
+
+Work moves from `develop` to `staging` to `main`, by pull request. `main` holds the old site until launch day, so `production` can't use it before then. `staging` holds an older version too: merge `develop` into it before creating its environment.
+
+For each environment:
 
 | Setting | Value |
 |---|---|
 | Region | London, `eu-west-2`. The database has to be in the same region |
 | PHP | 8.6 |
-| Database | Laravel MySQL 8.4. Set backups to at least 7 days for production |
-| Queue | Add compute, then **Managed queue** |
-| Scheduler | On, for the App cluster. It sends event reminders and repair updates |
+| App compute | A Flex size, with **Scale to zero** on |
+| Database | Laravel MySQL 8.4, in a Flex size so that it sleeps too, with an idle timeout of a few minutes. Set backups to at least 7 days for production |
+| Queue | **Add compute**, then **Managed queue**, in a Flex size. It wakes by itself when there are emails to send, even while the site sleeps |
+| Scheduler | On, for the App cluster. It sends event reminders |
+
+Only Flex sizes sleep. You then pay for very little computing between events, and the site wakes when somebody visits. The scheduler also wakes it at 9:00 and 18:00, UK time. Keep any new scheduled task to those times (see `routes/console.php`), because each extra time is another wake-up.
+
+Failed emails are listed under the managed queue in Cloud. `php artisan queue:failed` and `queue:retry` don't work with it.
 
 Build commands:
 
@@ -59,23 +74,37 @@ Cloud adds the database and queue settings. Add these, then redeploy:
 | Variable | Value |
 |---|---|
 | `APP_NAME` | `"Repair Cafe Leighton Buzzard"` |
-| `APP_ENV` | `production` (on staging too, so it behaves the same) |
+| `APP_ENV` | `production` in all three, so that they behave the same |
 | `APP_DEBUG` | `false` |
 | `APP_KEY` | A new one from `php artisan key:generate --show`. Different for each environment |
-| `APP_PREVIOUS_KEYS` | The old site's `APP_KEY` |
+| `APP_PREVIOUS_KEYS` | The old site's `APP_KEY`. Not needed on `develop` |
 | `APP_URL` | The full address, starting `https://`. Passkeys and email links depend on it |
 | `APP_LOCALE` | `en_GB` |
 | `SESSION_SECURE_COOKIE` | `true` |
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `cache` and `database`. The default does not work on Cloud |
-| `MAIL_MAILER` | `postmark` for production, `log` for staging |
+| `MAIL_MAILER` | `postmark` for production, `log` for `develop` and `staging` |
 | `POSTMARK_API_KEY` | The Postmark server's API token. Production only |
 | `MAIL_FROM_ADDRESS` | `repaircafe@leightonbuzzard.org` |
 | `MAIL_FROM_NAME` | `"${APP_NAME}"` |
 | `MAIL_CONTACT_ADDRESS` | `repaircafe@leightonbuzzard.org`. Shown on the contact page, and where its messages and email replies go |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | From Cloudflare |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | From Cloudflare. `develop` can use the test keys in `.env.example`, but they stop no bots |
 | `VITE_APP_NAME` | `"${APP_NAME}"` |
 
-**Staging must keep `MAIL_MAILER=log`.** It will hold real people's addresses, and this stops it emailing them.
+**`staging` must keep `MAIL_MAILER=log`.** It will hold real people's addresses, and this stops it emailing them. Its emails, and those from `develop`, appear in the environment's logs instead.
+
+### Setting up `develop`
+
+A new environment has no venues, categories or people, and `develop` never gets the import. To fill it in:
+
+1. In the Commands tab, run `php artisan db:seed --force`. With `APP_ENV=production` this adds the venues, categories, skills and roles, but no demo people.
+2. Register on the site.
+3. Make yourself an admin, with your own address in this command:
+
+```
+php artisan tinker --execute '$user = App\Models\User::where("email", "you@example.com")->sole(); $user->markEmailAsVerified(); $user->assignRole(App\Models\Role::ADMIN);'
+```
+
+Anyone with the address can open the site, so use invented data. Never run `DemoSeeder` there: its admin's password is "password".
 
 ## 3. Rehearse on staging
 
@@ -107,7 +136,7 @@ The skipped accounts are listed in `storage/app/private/legacy-import/skipped-ac
 6. Send yourself a message through the contact form, and check that it arrives.
 7. Switch the DNS record to the one Cloud gives you. Leave the `_acme-challenge` record in place for good, as it renews the certificate.
 8. Check that https://repaircafe.leightonbuzzard.org shows the new site, and log in there.
-9. Merge `develop` into `main`, and point `production` at `main`.
+9. Merge `staging` into `main`, and point `production` at `main`.
 
 Everyone has to log in again once. Their passwords stay the same.
 
@@ -117,10 +146,14 @@ Until people start using the new site, point the DNS record back and take the ol
 
 After that, going back would lose new bookings, so fix the new site instead. Database backups are in Cloud under the database's Backups tab.
 
+## On event days
+
+Cloud backs the database up once a day, and restoring a backup loses everything since it was made. During an event, take one by hand at lunchtime and again at the end: open the database's **Backups**, then **New backup**.
+
 ## A week later
 
 - [ ] Delete the `repaircafe_legacy` databases, the dumps and any local copies. They are personal data
 - [ ] Remove `LEGACY_DB_DATABASE`
-- [ ] Delete the staging data, or the staging environment
+- [ ] Delete the real data on `staging`: give it a new, empty database, then delete the old one and its backups
 - [ ] Remove `APP_PREVIOUS_KEYS` only once everyone with two-factor login has set it up again. It does no harm to keep it
 - [ ] Turn off the old hosting
